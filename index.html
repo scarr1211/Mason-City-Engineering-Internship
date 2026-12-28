@@ -73,12 +73,6 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    .badge-cohort {
-      background: rgba(45, 212, 191, 0.2);
-      color: #99f6e4;
-      border-color: rgba(45, 212, 191, 0.35);
-    }
-
     h1 {
       margin: 0 0 0.6rem;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
@@ -140,7 +134,7 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
@@ -393,7 +387,6 @@
     <section class="hero">
       <div class="hero-copy">
         <div class="badges">
-          <span class="badge badge-cohort">{{COHORT_SIZE}}</span>
           <span class="badge">{{LOCATION}}</span>
           <span class="badge">{{TERM}}</span>
         </div>
@@ -412,5 +405,239 @@
 
     <section class="stats">
       <div class="stat">
-        <div class="stat-k">Cohort Size</div>
-        <div class="stat-v">{{COHORT_SIZE
+        <div class="stat-k">Location</div>
+        <div class="stat-v">{{LOCATION}}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Season</div>
+        <div class="stat-v">{{TERM}}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Core Focus</div>
+        <div class="stat-v">Civil Eng. &amp; Surveying</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Qualifications Check</h2>
+            <p class="sub">Check off each requirement to see if you meet the baseline qualifications.</p>
+          </div>
+        </div>
+        <div id="qual-list"></div>
+        <div class="fit-banner" id="fit-banner"></div>
+
+        <div style="margin-top: 1.25rem;">
+          <h2>Why This Role Stands Out</h2>
+          <ul class="perks-list" id="perks-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Duties &amp; Responsibilities</h2>
+            <p class="sub">Filter by work type or click any duty for extra context.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter duties">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="field" type="button">Field &amp; Site</button>
+            <button class="filter-btn" data-filter="records" type="button">Records &amp; Permits</button>
+          </div>
+        </div>
+        <div class="duty-list" id="duty-list"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Application Dates &amp; Hiring Timeline</h2>
+          <p class="sub">Select a stage to view what happens next.</p>
+        </div>
+      </div>
+      <div class="timeline-tabs" id="timeline-tabs"></div>
+      <div class="stage-box" id="stage-detail"></div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Interested in the {{TITLE}}?</h2>
+        <p class="sub">Located in {{LOCATION}} — review the qualifications and apply today.</p>
+      </div>
+      <a class="btn btn-apply-solid" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
+        Submit Application
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const JOB = {{JOB_DATA_JSON}};
+
+    // Render Qualifications Checklist
+    const qualListEl = document.getElementById("qual-list");
+    const fitBannerEl = document.getElementById("fit-banner");
+    const checkedIds = new Set();
+
+    function updateFitBanner() {
+      const total = JOB.qualifications.length;
+      const count = checkedIds.size;
+      if (count === total) {
+        fitBannerEl.textContent = `Meets all ${total} listed baseline qualifications — ready to apply.`;
+        fitBannerEl.classList.add("ready");
+      } else {
+        fitBannerEl.textContent = `${count} of ${total} listed qualifications checked.`;
+        fitBannerEl.classList.remove("ready");
+      }
+    }
+
+    JOB.qualifications.forEach((q) => {
+      const item = document.createElement("label");
+      item.className = "qual-item";
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.addEventListener("change", () => {
+        if (cb.checked) {
+          checkedIds.add(q.id);
+          item.classList.add("checked");
+        } else {
+          checkedIds.delete(q.id);
+          item.classList.remove("checked");
+        }
+        updateFitBanner();
+      });
+
+      const textWrap = document.createElement("div");
+      const label = document.createElement("div");
+      label.className = "qual-label";
+      label.textContent = q.label;
+
+      const detail = document.createElement("div");
+      detail.className = "qual-detail";
+      detail.textContent = q.detail;
+
+      textWrap.append(label, detail);
+      item.append(cb, textWrap);
+      qualListEl.appendChild(item);
+    });
+    updateFitBanner();
+
+    // Render Perks
+    const perksListEl = document.getElementById("perks-list");
+    JOB.perks.forEach((p) => {
+      const li = document.createElement("li");
+      li.textContent = p;
+      perksListEl.appendChild(li);
+    });
+
+    // Render Filterable & Interactive Duties
+    const dutyListEl = document.getElementById("duty-list");
+    let activeFilter = "all";
+    let selectedDutyTitle = null;
+
+    function renderDuties() {
+      dutyListEl.innerHTML = "";
+      const filtered = JOB.duties.filter(
+        (d) => activeFilter === "all" || d.category === activeFilter
+      );
+
+      filtered.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "duty-card" + (selectedDutyTitle === d.title ? " selected" : "");
+
+        const top = document.createElement("div");
+        top.className = "duty-top";
+
+        const title = document.createElement("span");
+        title.className = "duty-title";
+        title.textContent = d.title;
+
+        const tag = document.createElement("span");
+        tag.className = "tag " + (d.category === "field" ? "tag-field" : "tag-records");
+        tag.textContent = d.category_label;
+
+        top.append(title, tag);
+
+        const note = document.createElement("div");
+        note.className = "duty-note";
+        note.textContent = d.note;
+
+        card.append(top, note);
+        card.addEventListener("click", () => {
+          selectedDutyTitle = selectedDutyTitle === d.title ? null : d.title;
+          renderDuties();
+        });
+        dutyListEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderDuties();
+      });
+    });
+    renderDuties();
+
+    // Render Interactive Timeline
+    const tabsEl = document.getElementById("timeline-tabs");
+    const detailEl = document.getElementById("stage-detail");
+    let activeStageIdx = 0;
+
+    function renderTimeline() {
+      tabsEl.innerHTML = "";
+      JOB.timeline.forEach((step, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stage-btn" + (idx === activeStageIdx ? " active" : "");
+
+        const name = document.createElement("span");
+        name.className = "stage-name";
+        name.textContent = step.stage;
+
+        const win = document.createElement("span");
+        win.className = "stage-win";
+        win.textContent = step.window;
+
+        btn.append(name, win);
+        btn.addEventListener("click", () => {
+          activeStageIdx = idx;
+          renderTimeline();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const current = JOB.timeline[activeStageIdx];
+      detailEl.innerHTML = "";
+      const meta = document.createElement("div");
+      meta.className = "stage-box-meta";
+      meta.textContent = `${current.status} · ${current.window}`;
+
+      const desc = document.createElement("p");
+      desc.className = "stage-box-desc";
+      desc.textContent = current.detail;
+
+      detailEl.append(meta, desc);
+    }
+    renderTimeline();
+
+    // Copy Link Button
+    const copyBtn = document.getElementById("copy-link-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      } catch {
+        copyBtn.textContent = "Copy URL from bar";
+      }
+    });
+  </script>
+</body>
+</html>

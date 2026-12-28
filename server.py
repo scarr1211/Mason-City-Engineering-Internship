@@ -1,4 +1,5 @@
 import html
+import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,85 +9,120 @@ TEMPLATE_PATH = BASE_DIR / "index.html"
 
 INTERNSHIP_DATA = {
     "title": "Summer 2027 Engineering Internship",
-    "cohort_size": "Fewer than 5 interns selected",
-    "term": "Summer 2027 (10–12 weeks)",
+    "term": "Summer 2027",
     "location": "Mason City, IA",
-    "apply_url": "https://example.com/apply-summer-2027-engineering",
+    "apply_url": "https://example.com/apply-mason-city-engineering-internship",
     "summary": (
-        "A small-cohort engineering internship in Mason City, IA where you ship real "
-        "production features, pair closely with senior engineers, and own an end-to-end "
-        "project from design to launch."
+        "Hands-on civil engineering and land surveying internship in Mason City, IA, "
+        "combining field inspections, elevation and infrastructure work, quality "
+        "assurance, and permit preparation."
     ),
-    "required_qualifications": [
-        "Currently pursuing a Bachelor's or Master's degree in Computer Science, Software Engineering, or a related technical field (graduating Dec 2027 or later)",
-        "Strong fundamentals in data structures, debugging, and writing clean code in at least one language (such as Python, TypeScript, Go, or C++)",
-        "Familiarity with Git workflows, pull requests, and basic automated testing",
-        "Clear written and verbal communication with ability to work independently on scoped tasks",
+    "qualifications": [
+        {
+            "id": "hs-ged",
+            "label": "High school degree or accredited GED",
+            "detail": "Required foundational credential.",
+        },
+        {
+            "id": "enrollment",
+            "label": (
+                "Current enrollment in a four-year university or technical certification "
+                "program with an emphasis in Civil Engineering or Land Surveying"
+            ),
+            "detail": "Active coursework in civil engineering, land surveying, or a closely related technical track.",
+        },
     ],
-    "preferred_qualifications": [
-        "Experience building and deploying web services, APIs, or data pipelines",
-        "Prior side projects, open-source contributions, or coursework involving databases or cloud hosting",
-        "Comfort reading system logs, profiling performance, and writing clear technical notes",
-    ],
-    "responsibilities": [
-        "Build and ship scoped product or platform features alongside an engineering mentor",
-        "Write unit and integration tests and participate in constructive code reviews",
-        "Investigate bugs, measure system behavior, and document architectural decisions",
-        "Present a short end-of-summer demo of your core project to the team",
+    "duties": [
+        {
+            "title": "Traffic Sign Inventory",
+            "category": "field",
+            "category_label": "Field & Site",
+            "note": "Cataloging signage locations, condition, and visibility out in the field.",
+        },
+        {
+            "title": "Locate underground infrastructure",
+            "category": "field",
+            "category_label": "Field & Site",
+            "note": "Helping identify and verify subsurface utility locations before work proceeds.",
+        },
+        {
+            "title": "Inspect utility installations",
+            "category": "field",
+            "category_label": "Field & Site",
+            "note": "Checking utility installation work against project plans and standards.",
+        },
+        {
+            "title": "Set sidewalk elevations with level and rod",
+            "category": "field",
+            "category_label": "Field & Site",
+            "note": "Taking optical/survey level and rod readings to establish accurate sidewalk grades.",
+        },
+        {
+            "title": "Observe construction projects for quality assurance",
+            "category": "field",
+            "category_label": "Field & Site",
+            "note": "Monitoring active site work and noting quality assurance observations.",
+        },
+        {
+            "title": "Maintain engineering and infrastructure records",
+            "category": "records",
+            "category_label": "Records & Permits",
+            "note": "Organizing accurate field notes, logs, and infrastructure records.",
+        },
+        {
+            "title": "Perform office-related functions, such as preparing permits",
+            "category": "records",
+            "category_label": "Records & Permits",
+            "note": "Supporting administrative and permitting workflows such as drafting or assembling permits.",
+        },
     ],
     "perks": [
-        "1-on-1 weekly mentorship and direct code-review feedback",
-        "Small cohort (fewer than 5 interns) so your work has high visibility",
-        "Competitive hourly compensation (update rate or stipend details)",
-        "Flexible core hours and stipend/equipment support (update as applicable)",
+        "Practical field experience in Mason City, IA alongside experienced staff",
+        "Balanced mix of outdoor site/surveying work and office record/permit tasks",
+        "Real project accountability from day one",
+        "Direct exposure to civil engineering and land surveying workflows",
     ],
     "timeline": [
-        ("Applications Open", "January 2027", "Upcoming"),
-        ("Application Deadline", "March 15, 2027", "Key Date"),
-        ("Technical & Team Interviews", "Late March – April 2027", "Selection"),
-        ("Offers & Onboarding", "April 2027", "Final"),
-        ("Internship Starts", "June 2027", "Cohort Kickoff"),
+        {
+            "stage": "Applications Open",
+            "window": "Early 2027",
+            "status": "Open / Upcoming",
+            "detail": "Submit your application with your current school and program details.",
+        },
+        {
+            "stage": "Application Review & Screening",
+            "window": "Spring 2027",
+            "status": "Selection",
+            "detail": "Applications are reviewed for Civil Engineering or Land Surveying program fit and availability.",
+        },
+        {
+            "stage": "Interviews & Offers",
+            "window": "Spring 2027",
+            "status": "Final Steps",
+            "detail": "Selected candidates complete interviews and receive offer details.",
+        },
+        {
+            "stage": "Internship Kickoff",
+            "window": "Summer 2027",
+            "status": "Start in Mason City, IA",
+            "detail": "Begin field inspections, surveying/elevation work, records, and permit tasks.",
+        },
     ],
 }
 
 
-def render_list_items(items: list[str]) -> str:
-    return "".join(f"<li>{html.escape(item)}</li>" for item in items)
-
-
-def render_timeline(steps: list[tuple[str, str, str]]) -> str:
-    rows = []
-    for stage, window, status in steps:
-        rows.append(
-            '<div class="timeline-row">'
-            f'<div><div class="stage-title">{html.escape(stage)}</div>'
-            f'<div class="stage-meta">{html.escape(status)}</div></div>'
-            f'<div class="stage-meta">{html.escape(window)}</div>'
-            "</div>"
-        )
-    return "".join(rows)
-
-
 def build_page_html() -> str:
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    # Escape </script> inside JSON so inline script tags never break early
+    safe_json = json.dumps(INTERNSHIP_DATA).replace("</", "<\\/")
+
     replacements = {
         "{{TITLE}}": html.escape(INTERNSHIP_DATA["title"]),
-        "{{COHORT_SIZE}}": html.escape(INTERNSHIP_DATA["cohort_size"]),
         "{{TERM}}": html.escape(INTERNSHIP_DATA["term"]),
         "{{LOCATION}}": html.escape(INTERNSHIP_DATA["location"]),
         "{{APPLY_URL}}": html.escape(INTERNSHIP_DATA["apply_url"], quote=True),
         "{{SUMMARY}}": html.escape(INTERNSHIP_DATA["summary"]),
-        "{{REQUIRED_QUALIFICATIONS_HTML}}": render_list_items(
-            INTERNSHIP_DATA["required_qualifications"]
-        ),
-        "{{PREFERRED_QUALIFICATIONS_HTML}}": render_list_items(
-            INTERNSHIP_DATA["preferred_qualifications"]
-        ),
-        "{{RESPONSIBILITIES_HTML}}": render_list_items(
-            INTERNSHIP_DATA["responsibilities"]
-        ),
-        "{{PERKS_HTML}}": render_list_items(INTERNSHIP_DATA["perks"]),
-        "{{TIMELINE_HTML}}": render_timeline(INTERNSHIP_DATA["timeline"]),
+        "{{JOB_DATA_JSON}}": safe_json,
     }
     rendered = template
     for placeholder, value in replacements.items():

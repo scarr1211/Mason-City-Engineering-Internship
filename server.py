@@ -1,186 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{TITLE}}</title>
-  <style>
-    :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --badge-bg: #ecfdf5;
-      --badge-text: #047857;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .pill {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-    h1 { margin: 0 0 0.5rem; font-size: 1.9rem; line-height: 1.2; }
-    .lead { margin: 0; color: var(--muted); max-width: 62ch; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.85rem 1.4rem;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .stat-card, .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
-    }
-    .stat-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-    .stat-value { font-size: 1.1rem; font-weight: 700; }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    h2 { margin: 0 0 0.9rem; font-size: 1.2rem; }
-    h3 { margin: 1rem 0 0.5rem; font-size: 0.95rem; color: var(--accent); }
-    ul { margin: 0; padding-left: 1.2rem; }
-    li { margin-bottom: 0.45rem; }
-    .timeline-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .timeline-row:last-child { border-bottom: none; }
-    .stage-title { font-weight: 600; }
-    .stage-meta { color: var(--muted); font-size: 0.92rem; }
-    .cta-banner {
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 1.5rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">{{COHORT_SIZE}}</span>
-        <h1>{{TITLE}}</h1>
-        <p class="lead">{{SUMMARY}}</p>
-      </div>
-      <a class="btn" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-        Apply for Internship
-      </a>
-    </section>
+import html
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-    <section class="meta-grid">
-      <div class="stat-card">
-        <div class="stat-label">Cohort Size</div>
-        <div class="stat-value">{{COHORT_SIZE}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Term</div>
-        <div class="stat-value">{{TERM}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Location</div>
-        <div class="stat-value">{{LOCATION}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Target Start</div>
-        <div class="stat-value">June 2027</div>
-      </div>
-    </section>
+BASE_DIR = Path(__file__).resolve().parent
+TEMPLATE_PATH = BASE_DIR / "index.html"
 
-    <section class="two-col">
-      <div class="panel">
-        <h2>Qualifications</h2>
-        <h3>Required</h3>
-        <ul>{{REQUIRED_QUALIFICATIONS_HTML}}</ul>
-        <h3>Nice to Have</h3>
-        <ul>{{PREFERRED_QUALIFICATIONS_HTML}}</ul>
-      </div>
+INTERNSHIP_DATA = {
+    "title": "Summer 2027 Engineering Internship",
+    "cohort_size": "Fewer than 5 interns selected",
+    "term": "Summer 2027 (10–12 weeks)",
+    "location": "Mason City, IA",
+    "apply_url": "https://example.com/apply-summer-2027-engineering",
+    "summary": (
+        "A small-cohort engineering internship in Mason City, IA where you ship real "
+        "production features, pair closely with senior engineers, and own an end-to-end "
+        "project from design to launch."
+    ),
+    "required_qualifications": [
+        "Currently pursuing a Bachelor's or Master's degree in Computer Science, Software Engineering, or a related technical field (graduating Dec 2027 or later)",
+        "Strong fundamentals in data structures, debugging, and writing clean code in at least one language (such as Python, TypeScript, Go, or C++)",
+        "Familiarity with Git workflows, pull requests, and basic automated testing",
+        "Clear written and verbal communication with ability to work independently on scoped tasks",
+    ],
+    "preferred_qualifications": [
+        "Experience building and deploying web services, APIs, or data pipelines",
+        "Prior side projects, open-source contributions, or coursework involving databases or cloud hosting",
+        "Comfort reading system logs, profiling performance, and writing clear technical notes",
+    ],
+    "responsibilities": [
+        "Build and ship scoped product or platform features alongside an engineering mentor",
+        "Write unit and integration tests and participate in constructive code reviews",
+        "Investigate bugs, measure system behavior, and document architectural decisions",
+        "Present a short end-of-summer demo of your core project to the team",
+    ],
+    "perks": [
+        "1-on-1 weekly mentorship and direct code-review feedback",
+        "Small cohort (fewer than 5 interns) so your work has high visibility",
+        "Competitive hourly compensation (update rate or stipend details)",
+        "Flexible core hours and stipend/equipment support (update as applicable)",
+    ],
+    "timeline": [
+        ("Applications Open", "January 2027", "Upcoming"),
+        ("Application Deadline", "March 15, 2027", "Key Date"),
+        ("Technical & Team Interviews", "Late March – April 2027", "Selection"),
+        ("Offers & Onboarding", "April 2027", "Final"),
+        ("Internship Starts", "June 2027", "Cohort Kickoff"),
+    ],
+}
 
-      <div class="panel">
-        <h2>Role Overview &amp; Perks</h2>
-        <h3>What You Will Do</h3>
-        <ul>{{RESPONSIBILITIES_HTML}}</ul>
-        <h3>Perks &amp; Mentorship</h3>
-        <ul>{{PERKS_HTML}}</ul>
-      </div>
-    </section>
 
-    <section class="panel" style="margin-bottom: 1.5rem;">
-      <h2>Application Dates &amp; Hiring Timeline</h2>
-      {{TIMELINE_HTML}}
-    </section>
+def render_list_items(items: list[str]) -> str:
+    return "".join(f"<li>{html.escape(item)}</li>" for item in items)
 
-    <section class="cta-banner">
-      <div>
-        <h2 style="margin-bottom: 0.25rem;">Ready to build with a small engineering team?</h2>
-        <p class="lead">Review the qualifications above and submit your application before the deadline.</p>
-      </div>
-      <a class="btn" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-        Submit Application
-      </a>
-    </section>
-  </main>
-</body>
-</html>
+
+def render_timeline(steps: list[tuple[str, str, str]]) -> str:
+    rows = []
+    for stage, window, status in steps:
+        rows.append(
+            '<div class="timeline-row">'
+            f'<div><div class="stage-title">{html.escape(stage)}</div>'
+            f'<div class="stage-meta">{html.escape(status)}</div></div>'
+            f'<div class="stage-meta">{html.escape(window)}</div>'
+            "</div>"
+        )
+    return "".join(rows)
+
+
+def build_page_html() -> str:
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    replacements = {
+        "{{TITLE}}": html.escape(INTERNSHIP_DATA["title"]),
+        "{{COHORT_SIZE}}": html.escape(INTERNSHIP_DATA["cohort_size"]),
+        "{{TERM}}": html.escape(INTERNSHIP_DATA["term"]),
+        "{{LOCATION}}": html.escape(INTERNSHIP_DATA["location"]),
+        "{{APPLY_URL}}": html.escape(INTERNSHIP_DATA["apply_url"], quote=True),
+        "{{SUMMARY}}": html.escape(INTERNSHIP_DATA["summary"]),
+        "{{REQUIRED_QUALIFICATIONS_HTML}}": render_list_items(
+            INTERNSHIP_DATA["required_qualifications"]
+        ),
+        "{{PREFERRED_QUALIFICATIONS_HTML}}": render_list_items(
+            INTERNSHIP_DATA["preferred_qualifications"]
+        ),
+        "{{RESPONSIBILITIES_HTML}}": render_list_items(
+            INTERNSHIP_DATA["responsibilities"]
+        ),
+        "{{PERKS_HTML}}": render_list_items(INTERNSHIP_DATA["perks"]),
+        "{{TIMELINE_HTML}}": render_timeline(INTERNSHIP_DATA["timeline"]),
+    }
+    rendered = template
+    for placeholder, value in replacements.items():
+        rendered = rendered.replace(placeholder, value)
+    return rendered
+
+
+class InternshipHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path not in ("/", "/index.html"):
+            self.send_response(404)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b"Not found")
+            return
+
+        body = build_page_html().encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        print(f"[server] {self.address_string()} - {format % args}")
+
+
+def main():
+    port = int(os.environ.get("PORT", 8000))
+    server = ThreadingHTTPServer(("0.0.0.0", port), InternshipHandler)
+    print(f"Serving internship dashboard on http://0.0.0.0:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down server.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

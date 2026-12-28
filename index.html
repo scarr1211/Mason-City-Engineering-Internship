@@ -3,184 +3,414 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{TITLE}}</title>
+  <title>{{TITLE}} — {{LOCATION}}</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --badge-bg: #ecfdf5;
-      --badge-text: #047857;
+      --primary: #0f4c81;
+      --primary-hover: #0a355b;
+      --primary-soft: #e8f1f8;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.16);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #e2eef8 0%, var(--bg) 48%);
       color: var(--text);
       line-height: 1.55;
     }
-    .container {
-      max-width: 1040px;
+
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
     }
+
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
+      background: linear-gradient(135deg, #0f2942 0%, #16466b 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.75rem;
       margin-bottom: 1.5rem;
     }
-    .pill {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
+
+    .hero-copy { max-width: 62ch; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.85rem;
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
-    h1 { margin: 0 0 0.5rem; font-size: 1.9rem; line-height: 1.2; }
-    .lead { margin: 0; color: var(--muted); max-width: 62ch; }
+
+    .badge-cohort {
+      background: rgba(45, 212, 191, 0.2);
+      color: #99f6e4;
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
     .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.85rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.35rem;
       border-radius: 10px;
-      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
-    .meta-grid {
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0f2942;
+    }
+
+    .btn-primary:hover { background: #f1f5f9; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-apply-solid {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-apply-solid:hover { background: var(--primary-hover); }
+
+    .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
-    .stat-card, .panel {
-      background: var(--card);
+
+    .stat {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.4rem;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
     }
-    .stat-label {
-      font-size: 0.8rem;
+
+    .stat-k {
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 0.35rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
     }
-    .stat-value { font-size: 1.1rem; font-weight: 700; }
-    .two-col {
+
+    .stat-v {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
       margin-bottom: 1.5rem;
     }
-    h2 { margin: 0 0 0.9rem; font-size: 1.2rem; }
-    h3 { margin: 1rem 0 0.5rem; font-size: 0.95rem; color: var(--accent); }
-    ul { margin: 0; padding-left: 1.2rem; }
-    li { margin-bottom: 0.45rem; }
-    .timeline-row {
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-2 .card { margin-bottom: 0; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .qual-item {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .qual-item.checked {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+
+    .qual-item input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .qual-label { font-weight: 600; color: var(--text); }
+    .qual-detail { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .fit-banner {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .fit-banner.ready {
+      background: var(--accent-soft);
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .duty-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .duty-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .duty-card:hover { border-color: #93c5fd; }
+    .duty-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .duty-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 0.5rem;
     }
-    .timeline-row:last-child { border-bottom: none; }
-    .stage-title { font-weight: 600; }
-    .stage-meta { color: var(--muted); font-size: 0.92rem; }
-    .cta-banner {
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 1.5rem 2rem;
+
+    .duty-title { font-weight: 600; font-size: 0.95rem; }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-field { background: var(--primary-soft); color: var(--primary); }
+    .tag-records { background: var(--accent-soft); color: #0f766e; }
+
+    .duty-note {
+      margin-top: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .duty-card.selected .duty-note { display: block; color: var(--text); }
+
+    .perks-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .perks-list li { margin-bottom: 0.45rem; }
+
+    .timeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .stage-btn {
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .stage-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .stage-name { font-weight: 700; font-size: 0.92rem; display: block; }
+    .stage-win { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 0.15rem; }
+
+    .stage-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .stage-box-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stage-box-desc { margin: 0.35rem 0 0; color: var(--text); }
+
+    .cta-box {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 1.5rem;
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <main class="wrap">
     <section class="hero">
-      <div>
-        <span class="pill">{{COHORT_SIZE}}</span>
+      <div class="hero-copy">
+        <div class="badges">
+          <span class="badge badge-cohort">{{COHORT_SIZE}}</span>
+          <span class="badge">{{LOCATION}}</span>
+          <span class="badge">{{TERM}}</span>
+        </div>
         <h1>{{TITLE}}</h1>
-        <p class="lead">{{SUMMARY}}</p>
+        <p>{{SUMMARY}}</p>
       </div>
-      <a class="btn" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-        Apply for Internship
-      </a>
-    </section>
-
-    <section class="meta-grid">
-      <div class="stat-card">
-        <div class="stat-label">Cohort Size</div>
-        <div class="stat-value">{{COHORT_SIZE}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Term</div>
-        <div class="stat-value">{{TERM}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Location</div>
-        <div class="stat-value">{{LOCATION}}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Target Start</div>
-        <div class="stat-value">June 2027</div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
+          Apply Now
+        </a>
+        <button class="btn btn-ghost" id="copy-link-btn" type="button">
+          Copy Link
+        </button>
       </div>
     </section>
 
-    <section class="two-col">
-      <div class="panel">
-        <h2>Qualifications</h2>
-        <h3>Required</h3>
-        <ul>{{REQUIRED_QUALIFICATIONS_HTML}}</ul>
-        <h3>Nice to Have</h3>
-        <ul>{{PREFERRED_QUALIFICATIONS_HTML}}</ul>
-      </div>
-
-      <div class="panel">
-        <h2>Role Overview &amp; Perks</h2>
-        <h3>What You Will Do</h3>
-        <ul>{{RESPONSIBILITIES_HTML}}</ul>
-        <h3>Perks &amp; Mentorship</h3>
-        <ul>{{PERKS_HTML}}</ul>
-      </div>
-    </section>
-
-    <section class="panel" style="margin-bottom: 1.5rem;">
-      <h2>Application Dates &amp; Hiring Timeline</h2>
-      {{TIMELINE_HTML}}
-    </section>
-
-    <section class="cta-banner">
-      <div>
-        <h2 style="margin-bottom: 0.25rem;">Ready to build with a small engineering team?</h2>
-        <p class="lead">Review the qualifications above and submit your application before the deadline.</p>
-      </div>
-      <a class="btn" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-        Submit Application
-      </a>
-    </section>
-  </main>
-</body>
-</html>
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-k">Cohort Size</div>
+        <div class="stat-v">{{COHORT_SIZE

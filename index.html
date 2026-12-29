@@ -62,11 +62,15 @@
     }
 
     .hero-logo {
-      width: 56px;
+      min-width: 56px;
+      max-width: 140px;
       height: 56px;
       object-fit: contain;
       background: #ffffff;
-      padding: 6px;
+      color: #0f172a;
+      font-size: 0.72rem;
+      line-height: 1.25;
+      padding: 6px 8px;
       border-radius: 12px;
       flex-shrink: 0;
     }
@@ -546,9 +550,8 @@
         <div class="hero-brand">
           <img
             src="{{LOGO_URL}}"
-            alt="{{ORGANIZATION}} logo"
+            alt="{{ORGANIZATION}} logo (missing at {{LOGO_URL}})"
             class="hero-logo"
-            onerror="this.style.display='none'"
           />
           <div>
             <div class="badges">

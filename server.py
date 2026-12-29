@@ -8,7 +8,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_PATH = BASE_DIR / "index.html"
-STATIC_DIR = BASE_DIR / "static"
+DEFAULT_PICTURES_DIR = Path(r"\\mcenas01\users\scarr\My Pictures")
 
 INTERNSHIP_DATA = {
     "title": "Summer 2027 Engineering Intern",
@@ -161,21 +161,41 @@ INTERNSHIP_DATA = {
 }
 
 
-def get_logo_url() -> str:
-    env_name = os.environ.get("LOGO_FILENAME", "").strip()
-    if env_name:
-        return f"/static/{Path(env_name).name}"
+def resolve_logo_file() -> Path | None:
+    explicit_path = os.environ.get("LOGO_FILE_PATH", "").strip()
+    if explicit_path:
+        p = Path(explicit_path)
+        return p if p.is_file() else None
 
-    if STATIC_DIR.is_dir():
+    pictures_dir = Path(os.environ.get("LOGO_SOURCE_DIR", "").strip() or DEFAULT_PICTURES_DIR)
+    configured_name = os.environ.get("LOGO_FILENAME", "").strip()
+
+    if configured_name:
+        p = pictures_dir / Path(configured_name).name
+        if p.is_file():
+            return p
         for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
-            candidate = STATIC_DIR / f"Picture1{ext}"
-            if candidate.is_file():
-                return f"/static/{candidate.name}"
-        for file in sorted(STATIC_DIR.iterdir()):
-            if file.is_file() and not file.name.startswith("."):
-                return f"/static/{file.name}"
+            alt = pictures_dir / f"{Path(configured_name).stem}{ext}"
+            if alt.is_file():
+                return alt
+        return None
 
-    return "/static/Picture1.jpg"
+    for stem in ("Picture1", "picture1", "logo", "mason-city", "mason_city"):
+        for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
+            candidate = pictures_dir / f"{stem}{ext}"
+            if candidate.is_file():
+                return candidate
+
+    if pictures_dir.is_dir():
+        for file in sorted(pictures_dir.iterdir()):
+            if file.is_file() and file.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
+                return file
+
+    return None
+
+
+def get_logo_url() -> str:
+    return "/static/logo"
 
 
 @lru_cache(maxsize=1)
@@ -229,34 +249,30 @@ class InternshipHandler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Cache-Control", "no-store")
 
-    def _serve_static(self, request_path: str) -> bool:
-        if not request_path.startswith("/static/"):
-            return False
-
-        rel_path = request_path.removeprefix("/static/")
-        static_root = STATIC_DIR.resolve()
-        target = (static_root / rel_path).resolve()
-
-        if static_root not in target.parents or not target.is_file():
-            body = b"Not found"
+    def _serve_logo(self) -> None:
+        logo_path = resolve_logo_file()
+        if not logo_path:
+            body = b"Logo file not found"
             self.send_response(404)
             self._send_common_headers("text/plain; charset=utf-8", len(body))
             self.end_headers()
             self.wfile.write(body)
-            return True
+            return
 
-        content_type, _ = guess_type(str(target))
-        body = target.read_bytes()
+        content_type, _ = guess_type(str(logo_path))
+        if not content_type and logo_path.suffix.lower() in (".jpg", ".jpeg"):
+            content_type = "image/jpeg"
+        body = logo_path.read_bytes()
         self.send_response(200)
-        self._send_common_headers(content_type or "application/octet-stream", len(body))
+        self._send_common_headers(content_type or "image/jpeg", len(body))
         self.end_headers()
         self.wfile.write(body)
-        return True
 
     def do_GET(self) -> None:
         request_path = self.path.split("?", 1)[0]
 
-        if self._serve_static(request_path):
+        if request_path == "/static/logo":
+            self._serve_logo()
             return
 
         if request_path not in ("/", "/index.html"):
@@ -289,8 +305,13 @@ class InternshipHandler(BaseHTTPRequestHandler):
 def main() -> None:
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer((host, port), InternshipHandler)
+    detected_logo = resolve_logo_file()
     print(f"Serving internship dashboard on http://{host}:{port}")
+    if detected_logo:
+        print(f"[logo] Found logo at: {detected_logo}")
+    else:
+        print(f"[logo] Warning: No logo file found in {DEFAULT_PICTURES_DIR}")
+    server = ThreadingHTTPServer((host, port), InternshipHandler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

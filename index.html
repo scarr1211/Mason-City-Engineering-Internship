@@ -6,27 +6,27 @@
   <title>{{TITLE}} — {{ORGANIZATION}}</title>
   <style>
     :root {
-      --felt: #14532d;
-      --felt-dark: #052e16;
-      --board-bg: #f5efe2;
-      --board-grid: rgba(120, 53, 15, 0.06);
-      --card-surface: #fffdf9;
-      --card-subtle: #faf4e8;
+      --board-frame: #3f2314;
+      --board-felt: #14532d;
+      --board-felt-deep: #052e16;
+      --board-mat: #efe4ce;
+      --board-grid: rgba(120, 53, 15, 0.08);
+      --tile-bg: #fffdf8;
+      --tile-alt: #f8efd9;
+      --tile-active: #fef9c3;
       --ink: #1c1917;
       --muted: #57534e;
-      --border: #d6c7a9;
-      --brass: #d97706;
-      --brass-bright: #f59e0b;
-      --brass-soft: #fef3c7;
-      --brass-border: #fbbf24;
+      --tile-border: #bfa374;
+      --tile-shadow: 0 6px 0 #c7ae82, 0 14px 24px -14px rgba(28, 25, 23, 0.35);
+      --gold: #eab308;
+      --gold-dark: #b45309;
       --crimson: #b91c1c;
       --crimson-hover: #991b1b;
-      --crimson-soft: #fef2f2;
-      --crimson-border: #fecaca;
       --emerald: #047857;
       --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --shadow: 0 12px 26px -16px rgba(28, 25, 23, 0.28);
+      --emerald-border: #6ee7b7;
+      --amber-soft: #fef3c7;
+      --amber-border: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -34,70 +34,216 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--board-bg);
+      background-color: #29170e;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(234, 179, 8, 0.12), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 1.25rem 0.9rem 3.5rem;
+    }
+
+    /* Outer Tabletop Board Frame */
+    .gameboard-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: linear-gradient(155deg, var(--board-felt) 0%, var(--board-felt-deep) 100%);
+      border: 8px solid var(--board-frame);
+      outline: 3px solid var(--gold);
+      border-radius: 26px;
+      padding: 1.5rem 1.4rem 2.2rem;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    /* Step Route Strip Across Top of Board */
+    .route-strip {
+      background: var(--board-mat);
+      border: 2px solid var(--tile-border);
+      border-radius: 18px;
+      padding: 1rem 1.15rem 1.1rem;
+      margin-bottom: 1.4rem;
       background-image:
         linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
-      background-size: 28px 28px;
-      color: var(--ink);
-      line-height: 1.55;
+      background-size: 20px 20px;
     }
 
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 4rem;
-    }
-
-    /* Gameboard Top Showcase */
-    .board-hero {
-      position: relative;
-      background: linear-gradient(145deg, var(--felt-dark) 0%, var(--felt) 58%, #166534 100%);
-      color: #fffbeb;
-      border-radius: 20px;
-      padding: 2.35rem 2.25rem 2.15rem;
-      border: 4px solid var(--brass-bright);
-      box-shadow: var(--shadow), inset 0 0 0 2px rgba(255, 251, 235, 0.16);
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
+    .route-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 2rem;
-      margin-bottom: 1.5rem;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
-    .board-corner {
+    .route-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--board-frame);
+    }
+
+    .pawn-track {
+      position: relative;
+      height: 36px;
+      margin-bottom: 0.55rem;
+      border-bottom: 3px dashed var(--tile-border);
+    }
+
+    .board-pawn {
       position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      transform: translateX(0px);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .step-tiles-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .step-nav-tile {
+      text-align: left;
+      font: inherit;
+      background: var(--tile-bg);
+      color: var(--ink);
+      border: 2px solid var(--tile-border);
+      border-bottom-width: 4px;
+      border-radius: 12px;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-nav-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-dark);
+    }
+
+    .step-nav-tile.active {
+      background: var(--tile-active);
+      border-color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    .step-num {
+      display: block;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fde68a;
-      background: rgba(5, 46, 22, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
+      color: var(--crimson);
     }
 
-    .corner-tl { top: 10px; left: 14px; }
-    .corner-tr { top: 10px; right: 14px; }
+    .step-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
 
-    .hero-copy {
-      max-width: 64ch;
+    /* Main Board Tiles Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .board-tile {
+      grid-column: span 12;
+      background: var(--tile-bg);
+      border: 2.5px solid var(--tile-border);
+      border-radius: 18px;
+      padding: 1.4rem 1.45rem;
+      box-shadow: var(--tile-shadow);
       position: relative;
-      z-index: 1;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .hero-brand {
+    .board-tile.is-current-step {
+      border-color: var(--crimson);
+      box-shadow: 0 6px 0 #7f1d1d, 0 0 0 3px rgba(234, 179, 8, 0.45);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .tile-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px dashed var(--tile-border);
+    }
+
+    .tile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--board-frame);
+      color: #fef08a;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0.45rem;
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0.25rem 0 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .sub {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    /* Step 01 Start Tile */
+    .start-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.75fr);
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .brand-row {
       display: flex;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 0.95rem;
       margin-bottom: 0.45rem;
     }
 
     .hero-logo {
-      min-width: 64px;
-      max-width: 148px;
-      height: 64px;
+      min-width: 60px;
+      max-width: 140px;
+      height: 60px;
       object-fit: contain;
       background: #ffffff;
       color: var(--ink);
@@ -105,213 +251,152 @@
       line-height: 1.25;
       padding: 6px 8px;
       border-radius: 12px;
-      border: 3px solid var(--brass-bright);
+      border: 2.5px solid var(--board-frame);
       flex-shrink: 0;
     }
 
-    .badges {
+    .meta-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.7rem;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.18);
-      color: #fef08a;
-      border: 1px solid rgba(251, 191, 36, 0.5);
-    }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .board-hero p {
-      margin: 0 0 0.55rem;
-      color: #dcfce7;
-      font-size: 0.98rem;
-    }
-
-    .board-hero p:last-child { margin-bottom: 0; }
-
-    .mission-line {
-      font-size: 0.9rem !important;
-      color: #bbf7d0 !important;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      align-items: center;
-      margin-top: 1.2rem;
-    }
-
-    /* Dice Roller Box inside Hero */
-    .dice-panel {
-      background: var(--card-surface);
-      color: var(--ink);
-      border: 2px solid var(--brass-bright);
-      border-radius: 16px;
-      padding: 1.1rem 1.2rem;
-      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    .dice-panel-title {
+    .chip {
       font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
+      letter-spacing: 0.04em;
+      background: var(--tile-alt);
+      color: var(--board-frame);
+      border: 1.5px solid var(--tile-border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
     }
 
-    .dice-stage {
+    .mission-line {
+      margin: 0.45rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .action-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .die-svg {
-      width: 68px;
-      height: 68px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .die-svg.rolling {
-      animation: dieShake 0.42s ease-in-out;
-    }
-
-    @keyframes dieShake {
-      0% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-16deg) scale(1.08); }
-      50% { transform: rotate(14deg) scale(1.12); }
-      75% { transform: rotate(-8deg) scale(1.05); }
-      100% { transform: rotate(0deg) scale(1); }
-    }
-
-    .die-readout {
-      text-align: left;
-    }
-
-    .die-roll-num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--felt);
-      line-height: 1.1;
-    }
-
-    .die-roll-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.05rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.82rem 1.3rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.93rem;
+      padding: 0.78rem 1.2rem;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
       text-decoration: none;
-      border: none;
+      border: 2px solid transparent;
       cursor: pointer;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
     .btn:active { transform: translateY(1px); }
 
-    .btn-primary {
-      background: var(--brass-bright);
-      color: var(--ink);
-    }
-
-    .btn-primary:hover { background: #fbbf24; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-apply {
+      background: var(--crimson);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-color: #7f1d1d;
     }
 
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-apply:hover { background: var(--crimson-hover); }
+
+    .btn-tile {
+      background: var(--tile-alt);
+      color: var(--ink);
+      border-color: var(--tile-border);
+    }
+
+    .btn-tile:hover { background: #efe1c2; }
 
     .btn-roll {
       width: 100%;
-      background: var(--felt);
+      background: var(--board-felt);
       color: #ffffff;
-      padding: 0.72rem 1rem;
+      border-color: var(--board-felt-deep);
+      padding: 0.68rem 1rem;
     }
 
-    .btn-roll:hover { background: var(--felt-dark); }
+    .btn-roll:hover { background: var(--board-felt-deep); }
 
-    .btn-apply-solid {
-      background: var(--crimson);
-      color: #ffffff;
-    }
-
-    .btn-apply-solid:hover { background: var(--crimson-hover); }
-
-    .btn-secondary-solid {
-      background: var(--card-surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary-solid:hover { background: var(--card-subtle); }
-
-    /* Logistics Tiles */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat {
-      background: var(--card-surface);
-      border: 2px solid var(--border);
-      border-top: 5px solid var(--brass);
+    .dice-box {
+      background: var(--tile-alt);
+      border: 2px solid var(--tile-border);
       border-radius: 14px;
-      padding: 1.1rem 1.2rem;
-      box-shadow: var(--shadow);
+      padding: 0.95rem 1rem;
+      text-align: center;
     }
 
-    .stat-k {
-      font-size: 0.73rem;
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 0.55rem 0 0.75rem;
+    }
+
+    .die-svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    .die-svg.rolling {
+      animation: dieShake 0.4s ease-in-out;
+    }
+
+    @keyframes dieShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.08); }
+      50% { transform: rotate(14deg) scale(1.1); }
+      75% { transform: rotate(-8deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .die-num { font-size: 1.25rem; font-weight: 900; color: var(--crimson); line-height: 1.1; }
+    .die-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* Step 02 Logistics Sub-Tiles */
+    .logistics-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .mini-tile {
+      background: var(--tile-alt);
+      border: 2px solid var(--tile-border);
+      border-top: 4px solid var(--gold-dark);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+
+    .mini-tile-k {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
       color: var(--muted);
-      font-weight: 800;
-      margin-bottom: 0.2rem;
     }
 
-    .stat-v {
-      font-size: 1rem;
+    .mini-tile-v {
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--ink);
+      margin-top: 0.2rem;
     }
 
-    .stat-d {
-      font-size: 0.84rem;
+    .mini-tile-d {
+      font-size: 0.83rem;
       color: var(--muted);
       margin-top: 0.25rem;
     }
@@ -320,102 +405,44 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
     }
 
     .pillar-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.2rem 0.52rem;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.18rem 0.5rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-subtle);
-      color: var(--ink);
+      border: 1px solid var(--tile-border);
+      background: var(--tile-bg);
     }
 
-    .pillar-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .pillar-icon {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-
+    .pillar-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .pillar-icon { width: 12px; height: 12px; }
     .pillar-water .pillar-dot { background: #0284c7; }
-    .pillar-water { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
-
+    .pillar-water { border-color: #7dd3fc; background: #f0f9ff; color: #0369a1; }
     .pillar-sewer .pillar-dot { background: #0d9488; }
-    .pillar-sewer { border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
-
+    .pillar-sewer { border-color: #5eead4; background: #f0fdfa; color: #0f766e; }
     .pillar-traffic .pillar-dot { background: #d97706; }
-    .pillar-traffic { border-color: #fde68a; background: #fffbeb; color: #b45309; }
-
+    .pillar-traffic { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
     .pillar-streets .pillar-dot { background: #292524; }
-    .pillar-streets { border-color: #d6d3d1; background: #f5f5f4; color: #1c1917; }
+    .pillar-streets { border-color: #a8a29e; background: #f5f5f4; color: #1c1917; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card {
-      background: var(--card-surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.5rem;
-    }
-
-    .grid-2 .card { margin-bottom: 0; }
-
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px dashed var(--border);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.16rem;
-      letter-spacing: -0.01em;
-    }
-
-    .sub {
-      margin: 0.2rem 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
+    /* Quest & Skill Tiles */
     .check-item {
-      border: 1.5px solid var(--border);
-      background: var(--card-subtle);
+      border: 1.5px solid var(--tile-border);
+      background: var(--tile-alt);
       border-radius: 12px;
-      padding: 0.8rem 0.95rem;
-      margin-bottom: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.55rem;
       display: flex;
-      gap: 0.7rem;
+      gap: 0.65rem;
       align-items: flex-start;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .check-item:hover { border-color: var(--brass); }
 
     .check-item.checked {
       background: var(--emerald-soft);
@@ -431,23 +458,23 @@
       flex-shrink: 0;
     }
 
-    .qual-label { font-weight: 700; color: var(--ink); font-size: 0.94rem; }
-    .qual-detail { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
-    .skill-label { font-weight: 600; color: var(--ink); font-size: 0.92rem; }
+    .qual-label { font-weight: 700; font-size: 0.92rem; }
+    .qual-detail { font-size: 0.82rem; color: var(--muted); margin-top: 0.12rem; }
+    .skill-label { font-weight: 600; font-size: 0.9rem; }
 
     .fit-banner {
-      margin-top: 0.75rem;
-      padding: 0.8rem 1rem;
+      margin-top: 0.7rem;
+      padding: 0.72rem 0.95rem;
       border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--brass-soft);
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: var(--amber-soft);
       color: #92400e;
-      border: 1.5px solid var(--brass-border);
+      border: 1.5px solid var(--amber-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .fit-banner.ready {
@@ -457,83 +484,68 @@
     }
 
     .skills-banner {
-      margin-top: 0.65rem;
-      padding: 0.72rem 0.95rem;
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.9rem;
       border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      background: var(--card-subtle);
-      color: var(--ink);
-      border: 1.5px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--tile-alt);
+      border: 1.5px solid var(--tile-border);
     }
 
     .gear-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
-      transform-origin: center;
       transition: transform 0.28s ease-out;
-      will-change: transform;
     }
 
-    .perks-list {
-      margin: 0.6rem 0 0;
-      padding-left: 1.2rem;
-    }
-
-    .perks-list li {
-      margin-bottom: 0.4rem;
-      font-size: 0.92rem;
-    }
-
-    /* Action Cards & Suit Filters */
+    /* Duty Action Tiles */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .filter-btn {
-      background: var(--card-subtle);
+      background: var(--tile-alt);
       color: var(--muted);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--tile-border);
       border-radius: 999px;
-      padding: 0.35rem 0.8rem;
-      font-size: 0.82rem;
-      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .filter-btn.active {
-      background: var(--felt);
+      background: var(--board-felt);
       color: #ffffff;
-      border-color: var(--felt);
+      border-color: var(--board-felt);
     }
 
     .duty-list {
       display: grid;
-      gap: 0.65rem;
+      gap: 0.58rem;
     }
 
     .duty-card {
       width: 100%;
       text-align: left;
       font: inherit;
-      border: 1.5px solid var(--border);
-      border-left: 5px solid var(--brass);
+      border: 1.5px solid var(--tile-border);
+      border-left: 5px solid var(--gold-dark);
       border-radius: 12px;
-      padding: 0.82rem 0.95rem;
-      background: var(--card-surface);
+      padding: 0.78rem 0.9rem;
+      background: var(--tile-alt);
       color: var(--ink);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .duty-card:hover { border-color: var(--brass-bright); }
     .duty-card.selected {
-      border-color: var(--felt);
-      border-left-color: var(--emerald);
-      background: var(--emerald-soft);
+      background: var(--tile-active);
+      border-color: var(--crimson);
+      border-left-color: var(--crimson);
     }
 
     .duty-top {
@@ -543,323 +555,237 @@
       gap: 0.5rem;
     }
 
-    .duty-title { font-weight: 700; font-size: 0.93rem; }
+    .duty-title { font-weight: 700; font-size: 0.92rem; }
 
     .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.7rem;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.22rem 0.55rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 6px;
       white-space: nowrap;
     }
 
-    .tag-field { background: var(--brass-soft); color: #92400e; border: 1px solid var(--brass-border); }
+    .tag-field { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
     .tag-records { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
 
     .duty-note {
-      margin-top: 0.48rem;
-      font-size: 0.85rem;
+      margin-top: 0.42rem;
+      font-size: 0.84rem;
       color: var(--muted);
       display: none;
     }
 
     .duty-card.selected .duty-note { display: block; color: var(--ink); }
 
-    /* Board Track & Pawn */
-    .timeline-track-wrap {
-      position: relative;
-      height: 38px;
-      margin-bottom: 0.4rem;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      align-items: flex-end;
+    .perks-list {
+      margin: 0.55rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
     }
 
-    .game-pawn {
-      position: absolute;
-      bottom: 3px;
-      left: 0;
-      width: 34px;
-      height: 34px;
-      transform: translateX(0px);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-      pointer-events: none;
-    }
+    .perks-list li { margin-bottom: 0.35rem; }
 
+    /* Step 05 Timeline Tiles */
     .timeline-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 0.65rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .stage-btn {
       text-align: left;
       font: inherit;
-      background: var(--card-subtle);
-      border: 2px solid var(--border);
+      background: var(--tile-alt);
+      border: 2px solid var(--tile-border);
+      border-bottom-width: 4px;
       border-radius: 12px;
-      padding: 0.85rem;
+      padding: 0.8rem;
       cursor: pointer;
       color: var(--ink);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .stage-btn.active {
-      border-color: var(--felt);
-      background: var(--emerald-soft);
+      background: var(--tile-active);
+      border-color: var(--crimson);
+      border-bottom-color: var(--crimson);
     }
 
-    .stage-space-code {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      display: block;
-    }
-
-    .stage-name { font-weight: 800; font-size: 0.93rem; display: block; margin-top: 0.1rem; }
-    .stage-win { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 0.15rem; }
+    .stage-name { font-weight: 800; font-size: 0.92rem; display: block; }
+    .stage-win { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 0.12rem; }
 
     .stage-box {
-      background: var(--card-subtle);
-      border: 2px solid var(--border);
-      border-left: 6px solid var(--felt);
+      background: var(--tile-alt);
+      border: 2px solid var(--tile-border);
+      border-left: 6px solid var(--board-felt);
       border-radius: 12px;
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.1rem;
     }
 
     .stage-box-meta {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
     }
 
-    .stage-box-desc { margin: 0.35rem 0 0; color: var(--ink); }
+    .stage-box-desc { margin: 0.3rem 0 0; }
 
-    .cta-box {
+    .finish-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      background: var(--card-surface);
-      border: 2px solid var(--border);
-      border-left: 6px solid var(--crimson);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
     }
 
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    @media (max-width: 860px) {
-      .board-hero {
-        grid-template-columns: 1fr;
-        padding: 2.2rem 1.4rem 1.75rem;
-      }
+    @media (max-width: 900px) {
+      .span-7, .span-5 { grid-column: span 12; }
+      .start-layout { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .btn,
-      .check-item,
-      .duty-card,
-      .stage-btn,
-      .gear-icon,
-      .game-pawn,
-      .die-svg {
+      .btn, .step-nav-tile, .board-pawn, .gear-icon, .die-svg {
         transition: none !important;
         animation: none !important;
       }
-
-      .gear-icon,
-      .die-svg {
-        transform: none !important;
-      }
+      .gear-icon, .die-svg { transform: none !important; }
     }
 
     @media print {
       body {
         background: #ffffff;
         color: #000000;
-        font-size: 11pt;
-        line-height: 1.4;
-      }
-
-      .wrap {
-        max-width: 100%;
         padding: 0;
+        font-size: 11pt;
       }
 
-      .board-hero {
-        display: block;
+      .gameboard-shell {
         background: #ffffff;
-        color: #000000;
         border: 1px solid #cbd5e1;
+        outline: none;
         box-shadow: none;
-        padding: 1.25rem;
+        padding: 0.5rem;
         border-radius: 8px;
       }
 
-      .board-hero h1,
-      .board-hero p,
-      .mission-line {
-        color: #0f172a !important;
-      }
-
-      .board-corner,
-      .dice-panel,
-      .hero-actions,
-      .filter-bar,
-      .cta-box .btn,
-      #copy-link-btn,
-      .timeline-track-wrap {
+      .route-strip, .dice-panel, .action-row, .filter-bar, .finish-row .btn, #copy-link-btn {
         display: none !important;
       }
 
-      .badge {
-        background: #f1f5f9;
-        color: #0f172a;
-        border-color: #cbd5e1;
-      }
-
-      .hero-logo {
-        border: 1px solid #cbd5e1;
-      }
-
-      .gear-icon {
-        transform: none !important;
-      }
-
-      .stat,
-      .card,
-      .stage-box,
-      .cta-box,
-      .check-item,
-      .duty-card {
+      .board-tile, .mini-tile, .check-item, .duty-card, .stage-box {
         box-shadow: none;
         break-inside: avoid;
-        page-break-inside: avoid;
       }
 
-      .pillar-pill {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border-color: #94a3b8 !important;
-      }
-
-      .grid-2 {
-        display: block;
-      }
-
-      .grid-2 .card {
-        margin-bottom: 1rem;
-      }
-
-      .duty-note {
-        display: block !important;
-        color: #334155 !important;
-      }
-
-      .stage-btn {
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-      }
-
-      .stage-btn.active {
-        border: 2px solid #0f172a;
-        background: #f8fafc;
-      }
-
-      .cta-box {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        padding: 1rem 1.25rem;
-      }
+      .span-7, .span-5 { grid-column: span 12; }
+      .duty-note { display: block !important; }
+      .gear-icon { transform: none !important; }
 
       a[href]::after {
         content: " (" attr(href) ")";
         font-size: 0.85em;
-        font-weight: 400;
         color: #334155;
       }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="board-hero">
-      <span class="board-corner corner-tl">GO // SUMMER 2027</span>
-      <span class="board-corner corner-tr">MASON CITY BOARD</span>
+  <main class="gameboard-shell">
+    <!-- Board Step Route Navigator -->
+    <nav class="route-strip" aria-label="Board game step tiles">
+      <div class="route-header">
+        <span class="route-title">Board Route — 6 Step Tiles to Summer 2027</span>
+        <span class="route-title" id="active-step-readout">Current Tile: Step 01 · Start</span>
+      </div>
+      <div class="pawn-track" aria-hidden="true">
+        <svg id="board-pawn" class="board-pawn" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="10" r="6" fill="#b91c1c" stroke="#1c1917" stroke-width="2" />
+          <path d="M11 26 L15 15 L21 15 L25 26 Z" fill="#dc2626" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <rect x="8" y="26" width="20" height="5" rx="2.5" fill="#eab308" stroke="#1c1917" stroke-width="1.8" />
+        </svg>
+      </div>
+      <div class="step-tiles-nav" id="step-tiles-nav"></div>
+    </nav>
 
-      <div class="hero-copy">
-        <div class="hero-brand">
-          <img
-            src="{{LOGO_URL}}"
-            alt="{{ORGANIZATION}} logo (missing at {{LOGO_URL}})"
-            class="hero-logo"
-          />
+    <div class="board-grid">
+      <!-- STEP 01: START TILE -->
+      <section class="board-tile is-current-step" id="board-step-1" data-step-index="0">
+        <div class="tile-top">
+          <span class="tile-badge">Step Tile 01 // Start</span>
+          <span class="chip">{{LOCATION}} · {{TERM}}</span>
+        </div>
+        <div class="start-layout">
           <div>
-            <div class="badges">
-              <span class="badge">{{ORGANIZATION}}</span>
-              <span class="badge">{{DEPARTMENT}}</span>
-              <span class="badge">{{TERM}}</span>
+            <div class="brand-row">
+              <img
+                src="{{LOGO_URL}}"
+                alt="{{ORGANIZATION}} logo (missing at {{LOGO_URL}})"
+                class="hero-logo"
+              />
+              <div>
+                <div class="meta-chips">
+                  <span class="chip">{{ORGANIZATION}}</span>
+                  <span class="chip">{{DEPARTMENT}}</span>
+                </div>
+                <h1>{{TITLE}}</h1>
+              </div>
             </div>
-            <h1>{{TITLE}}</h1>
+            <p class="sub" style="color: var(--ink); font-size: 0.98rem;">{{SUMMARY}}</p>
+            <p class="mission-line"><strong>Mission:</strong> {{MISSION}}</p>
+            <div class="action-row">
+              <a class="btn btn-apply" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
+                Apply Now
+              </a>
+              <a class="btn btn-tile" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
+                Engineering Dept.
+              </a>
+              <button class="btn btn-tile" id="copy-link-btn" type="button">
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <div class="dice-box">
+            <div class="mini-tile-k">Board Turn Die</div>
+            <div class="dice-stage">
+              <svg id="game-die" class="die-svg" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="60" height="60" rx="14" fill="#fffdf8" stroke="#1c1917" stroke-width="3" />
+                <g id="die-pips" fill="#b91c1c"></g>
+              </svg>
+              <div>
+                <div class="die-num" id="die-readout-num">Step 01</div>
+                <div class="die-sub" id="die-readout-sub">Roll to jump board tiles</div>
+              </div>
+            </div>
+            <button class="btn btn-roll" id="roll-die-btn" type="button">
+              Roll Die &amp; Move Pawn
+            </button>
           </div>
         </div>
-        <p>{{SUMMARY}}</p>
-        <p class="mission-line"><strong>Mission:</strong> {{MISSION}}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-            Apply Now
-          </a>
-          <a class="btn btn-ghost" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
-            Engineering Dept.
-          </a>
-          <button class="btn btn-ghost" id="copy-link-btn" type="button">
-            Copy Link
-          </button>
-        </div>
-      </div>
+      </section>
 
-      <div class="dice-panel">
-        <div class="dice-panel-title">Timeline Turn Die</div>
-        <div class="dice-stage">
-          <svg id="game-die" class="die-svg" viewBox="0 0 68 68" fill="none" aria-hidden="true">
-            <rect x="4" y="4" width="60" height="60" rx="14" fill="#fffdf9" stroke="#1c1917" stroke-width="3" />
-            <g id="die-pips" fill="#b91c1c"></g>
-          </svg>
-          <div class="die-readout">
-            <div class="die-roll-num" id="die-readout-num">Space 01</div>
-            <div class="die-roll-sub" id="die-readout-sub">Roll to move pawn along timeline</div>
-          </div>
-        </div>
-        <button class="btn btn-roll" id="roll-die-btn" type="button">
-          Roll Die &amp; Advance
-        </button>
-      </div>
-    </section>
-
-    <section class="stats" id="logistics-grid" aria-label="Schedule and role logistics"></section>
-
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-head">
+      <!-- STEP 02: LOGISTICS TILES -->
+      <section class="board-tile" id="board-step-2" data-step-index="1">
+        <div class="tile-top">
           <div>
-            <h2>Requirements &amp; Fit Check</h2>
-            <p class="sub">Check baseline quest tiles to confirm eligibility.</p>
+            <span class="tile-badge">Step Tile 02 // Field &amp; Schedule Rules</span>
+            <h2>Role Logistics &amp; Infrastructure Tiles</h2>
+          </div>
+          <span class="chip">{{SCHEDULE}}</span>
+        </div>
+        <div class="logistics-tiles" id="logistics-grid"></div>
+      </section>
+
+      <!-- STEP 03: QUEST & SKILL TILES -->
+      <section class="board-tile span-6" id="board-step-3" data-step-index="2" style="grid-column: span 6;">
+        <div class="tile-top">
+          <div>
+            <span class="tile-badge">Step Tile 03 // Quest &amp; Skill Check</span>
+            <h2>Requirements &amp; Skills Tiles</h2>
           </div>
         </div>
         <div id="qual-list"></div>
@@ -872,114 +798,219 @@
             fill="none"
             stroke="#1c1917"
             stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
             aria-hidden="true"
           >
             <path
-              fill="#f59e0b"
+              fill="#eab308"
               d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
             />
             <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1c1917" />
           </svg>
         </div>
 
-        <div style="margin-top: 1.25rem;">
+        <div style="margin-top: 1.15rem;">
           <h2>Knowledge &amp; Skills Self-Check</h2>
-          <p class="sub">Collect skill tokens you bring or plan to build.</p>
-          <div id="skills-list" style="margin-top: 0.65rem;"></div>
+          <div id="skills-list" style="margin-top: 0.55rem;"></div>
           <div class="skills-banner" id="skills-banner" role="status" aria-live="polite"></div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-head">
+      <!-- STEP 04: DUTY ACTION TILES -->
+      <section class="board-tile" id="board-step-4" data-step-index="3" style="grid-column: span 6;">
+        <div class="tile-top">
           <div>
+            <span class="tile-badge">Step Tile 04 // Action Tiles</span>
             <h2>Duties &amp; Responsibilities</h2>
-            <p class="sub">Filter action cards by suit or click any card to inspect.</p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter duties">
-            <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All Cards</button>
-            <button class="filter-btn" data-filter="field" aria-pressed="false" type="button">Field Suit</button>
-            <button class="filter-btn" data-filter="records" aria-pressed="false" type="button">Records Suit</button>
+            <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All</button>
+            <button class="filter-btn" data-filter="field" aria-pressed="false" type="button">Field</button>
+            <button class="filter-btn" data-filter="records" aria-pressed="false" type="button">Records</button>
           </div>
         </div>
         <div class="duty-list" id="duty-list"></div>
 
-        <div style="margin-top: 1.25rem;">
+        <div style="margin-top: 1.15rem;">
           <h2>Role Highlights</h2>
           <ul class="perks-list" id="perks-list"></ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2>Application Dates &amp; Hiring Timeline Board</h2>
-          <p class="sub">Click a board space or roll the die above to move your pawn.</p>
+      <!-- STEP 05: HIRING TIMELINE TILES -->
+      <section class="board-tile" id="board-step-5" data-step-index="4">
+        <div class="tile-top">
+          <div>
+            <span class="tile-badge">Step Tile 05 // Hiring Sequence</span>
+            <h2>Application Dates &amp; Hiring Timeline</h2>
+          </div>
         </div>
-      </div>
-      <div class="timeline-track-wrap" aria-hidden="true">
-        <svg id="game-pawn" class="game-pawn" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="10" r="6" fill="#b91c1c" stroke="#1c1917" stroke-width="2" />
-          <path d="M11 26 L15 15 L21 15 L25 26 Z" fill="#dc2626" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
-          <rect x="8" y="26" width="20" height="5" rx="2.5" fill="#f59e0b" stroke="#1c1917" stroke-width="1.8" />
-        </svg>
-      </div>
-      <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Hiring stages"></div>
-      <div class="stage-box" id="stage-detail" role="tabpanel" aria-live="polite"></div>
-    </section>
+        <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Hiring stages"></div>
+        <div class="stage-box" id="stage-detail" role="tabpanel" aria-live="polite"></div>
+      </section>
 
-    <section class="cta-box">
-      <div>
-        <h2>Interested in joining {{ORGANIZATION}} — {{DEPARTMENT}}?</h2>
-        <p class="sub">{{SCHEDULE}} in {{LOCATION}} · Flexible college dates · No overnight travel.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-secondary-solid" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
-          Visit Engineering Department
-        </a>
-        <a class="btn btn-apply-solid" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-          Submit Application
-        </a>
-      </div>
-    </section>
+      <!-- STEP 06: FINISH TILE -->
+      <section class="board-tile" id="board-step-6" data-step-index="5">
+        <div class="tile-top">
+          <span class="tile-badge">Step Tile 06 // Finish</span>
+          <span class="chip">{{ORGANIZATION}} · {{DEPARTMENT}}</span>
+        </div>
+        <div class="finish-row">
+          <div>
+            <h2>Ready to play for {{TITLE}}?</h2>
+            <p class="sub">{{SCHEDULE}} in {{LOCATION}} · Flexible college dates · No overnight travel.</p>
+          </div>
+          <div class="action-row" style="margin-top: 0;">
+            <a class="btn btn-tile" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
+              Engineering Department
+            </a>
+            <a class="btn btn-apply" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
+              Submit Application
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
     const JOB = {{JOB_DATA_JSON}};
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Board Step Route Setup (6 Step Tiles)
+    const BOARD_STEPS = [
+      { id: "board-step-1", code: "Step 01", label: "Start" },
+      { id: "board-step-2", code: "Step 02", label: "Logistics" },
+      { id: "board-step-3", code: "Step 03", label: "Quests" },
+      { id: "board-step-4", code: "Step 04", label: "Duties" },
+      { id: "board-step-5", code: "Step 05", label: "Timeline" },
+      { id: "board-step-6", code: "Step 06", label: "Finish" },
+    ];
+
+    const stepNavEl = document.getElementById("step-tiles-nav");
+    const pawnEl = document.getElementById("board-pawn");
+    const pawnTrackEl = document.querySelector(".pawn-track");
+    const activeStepReadoutEl = document.getElementById("active-step-readout");
+    let currentBoardStep = 0;
+
+    function positionBoardPawn(navBtn) {
+      if (!pawnEl || !pawnTrackEl || !navBtn) return;
+      const trackRect = pawnTrackEl.getBoundingClientRect();
+      const btnRect = navBtn.getBoundingClientRect();
+      const pawnW = pawnEl.getBoundingClientRect().width || 34;
+      const centerX = btnRect.left - trackRect.left + btnRect.width / 2 - pawnW / 2;
+      const maxX = Math.max(0, trackRect.width - pawnW);
+      pawnEl.style.transform = `translateX(${Math.round(Math.min(maxX, Math.max(0, centerX)))}px)`;
+    }
+
+    function syncBoardStep(index, shouldScroll = false) {
+      currentBoardStep = ((index % BOARD_STEPS.length) + BOARD_STEPS.length) % BOARD_STEPS.length;
+      const buttons = stepNavEl.querySelectorAll(".step-nav-tile");
+      let activeBtn = null;
+
+      buttons.forEach((btn, idx) => {
+        const isCurrent = idx === currentBoardStep;
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-current", isCurrent ? "step" : "false");
+        if (isCurrent) activeBtn = btn;
+      });
+
+      document.querySelectorAll(".board-tile").forEach((tile, idx) => {
+        tile.classList.toggle("is-current-step", idx === currentBoardStep);
+      });
+
+      const stepMeta = BOARD_STEPS[currentBoardStep];
+      activeStepReadoutEl.textContent = `Current Tile: ${stepMeta.code} · ${stepMeta.label}`;
+      requestAnimationFrame(() => positionBoardPawn(activeBtn));
+
+      if (shouldScroll) {
+        const targetSection = document.getElementById(stepMeta.id);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    BOARD_STEPS.forEach((step, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step-nav-tile" + (idx === 0 ? " active" : "");
+      btn.setAttribute("aria-current", idx === 0 ? "step" : "false");
+
+      const num = document.createElement("span");
+      num.className = "step-num";
+      num.textContent = step.code;
+
+      const name = document.createElement("span");
+      name.className = "step-name";
+      name.textContent = step.label;
+
+      btn.append(num, name);
+      btn.addEventListener("click", () => syncBoardStep(idx, true));
+      stepNavEl.appendChild(btn);
+    });
+
+    window.addEventListener("resize", () => {
+      const activeBtn = stepNavEl.querySelectorAll(".step-nav-tile")[currentBoardStep];
+      positionBoardPawn(activeBtn);
+    });
+    syncBoardStep(0, false);
+
+    // Dice Roller moving across Board Step Tiles
+    const diePipsEl = document.getElementById("die-pips");
+    const dieSvgEl = document.getElementById("game-die");
+    const dieNumEl = document.getElementById("die-readout-num");
+    const dieSubEl = document.getElementById("die-readout-sub");
+    const rollDieBtn = document.getElementById("roll-die-btn");
+
+    const PIP_LAYOUTS = {
+      1: [[34, 34]],
+      2: [[21, 21], [47, 47]],
+      3: [[21, 21], [34, 34], [47, 47]],
+      4: [[21, 21], [47, 21], [21, 47], [47, 47]],
+      5: [[21, 21], [47, 21], [34, 34], [21, 47], [47, 47]],
+      6: [[21, 19], [47, 19], [21, 34], [47, 34], [21, 49], [47, 49]],
+    };
+
+    function drawDieFace(val) {
+      if (!diePipsEl) return;
+      diePipsEl.innerHTML = "";
+      (PIP_LAYOUTS[val] || PIP_LAYOUTS[1]).forEach(([cx, cy]) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", String(cx));
+        c.setAttribute("cy", String(cy));
+        c.setAttribute("r", "4.8");
+        diePipsEl.appendChild(c);
+      });
+    }
+    drawDieFace(1);
+
+    if (rollDieBtn) {
+      rollDieBtn.addEventListener("click", () => {
+        const rolled = Math.floor(Math.random() * 6) + 1;
+        drawDieFace(rolled);
+        if (!prefersReducedMotion && dieSvgEl) {
+          dieSvgEl.classList.remove("rolling");
+          void dieSvgEl.offsetWidth;
+          dieSvgEl.classList.add("rolling");
+        }
+        const nextStep = (currentBoardStep + rolled) % BOARD_STEPS.length;
+        dieNumEl.textContent = `Rolled ${rolled}`;
+        dieSubEl.textContent = `Moved to ${BOARD_STEPS[nextStep].code}: ${BOARD_STEPS[nextStep].label}`;
+        syncBoardStep(nextStep, true);
+      });
+    }
+
     // Infrastructure Pillar Mini-Badges
     const INFRA_PILLARS = [
-      {
-        key: "water",
-        label: "Water",
-        iconPath: "M12 2.75C12 2.75 5.5 10.2 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.75 12 2.75Z",
-      },
-      {
-        key: "sewer",
-        label: "Sewer",
-        iconPath: "M4 8h16M4 16h16M9 8v8M15 8v8",
-      },
-      {
-        key: "traffic",
-        label: "Traffic",
-        iconPath: "M12 3v18M6 7h12M6 17h12M8.5 12h7",
-      },
-      {
-        key: "streets",
-        label: "Streets",
-        iconPath: "M7 3 4 21M17 3l3 18M12 4v4M12 11v3M12 17v4",
-      },
+      { key: "water", label: "Water", iconPath: "M12 2.75C12 2.75 5.5 10.2 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.75 12 2.75Z" },
+      { key: "sewer", label: "Sewer", iconPath: "M4 8h16M4 16h16M9 8v8M15 8v8" },
+      { key: "traffic", label: "Traffic", iconPath: "M12 3v18M6 7h12M6 17h12M8.5 12h7" },
+      { key: "streets", label: "Streets", iconPath: "M7 3 4 21M17 3l3 18M12 4v4M12 11v3M12 17v4" },
     ];
 
     function createPillarBadges() {
       const wrap = document.createElement("div");
       wrap.className = "pillar-pills";
-      wrap.setAttribute("aria-label", "Core infrastructure areas");
-
       INFRA_PILLARS.forEach((pillar) => {
         const pill = document.createElement("span");
         pill.className = `pillar-pill pillar-${pillar.key}`;
@@ -993,8 +1024,6 @@
         svg.setAttribute("fill", "none");
         svg.setAttribute("stroke", "currentColor");
         svg.setAttribute("stroke-width", "2.2");
-        svg.setAttribute("stroke-linecap", "round");
-        svg.setAttribute("stroke-linejoin", "round");
         svg.setAttribute("aria-hidden", "true");
         svg.classList.add("pillar-icon");
 
@@ -1008,36 +1037,35 @@
         pill.append(dot, svg, text);
         wrap.appendChild(pill);
       });
-
       return wrap;
     }
 
-    // Render Logistics Cards
+    // Render Logistics Sub-Tiles
     const logisticsGridEl = document.getElementById("logistics-grid");
     JOB.logistics.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "stat";
+      const tile = document.createElement("div");
+      tile.className = "mini-tile";
 
       const k = document.createElement("div");
-      k.className = "stat-k";
+      k.className = "mini-tile-k";
       k.textContent = item.label;
 
       const v = document.createElement("div");
-      v.className = "stat-v";
+      v.className = "mini-tile-v";
       v.textContent = item.value;
 
       const d = document.createElement("div");
-      d.className = "stat-d";
+      d.className = "mini-tile-d";
       d.textContent = item.detail;
 
-      card.append(k, v, d);
+      tile.append(k, v, d);
       if (item.label.toLowerCase().includes("infrastructure")) {
-        card.appendChild(createPillarBadges());
+        tile.appendChild(createPillarBadges());
       }
-      logisticsGridEl.appendChild(card);
+      logisticsGridEl.appendChild(tile);
     });
 
-    // Rotating Gear tied to Checklist Progress + Scroll
+    // Rotating Gear + Quest & Skill Checklists
     const gearEl = document.getElementById("readiness-gear");
     const qualListEl = document.getElementById("qual-list");
     const fitBannerEl = document.getElementById("fit-banner");
@@ -1154,7 +1182,7 @@
       perksListEl.appendChild(li);
     });
 
-    // Render Filterable & Interactive Action Cards
+    // Render Filterable Duty Action Tiles
     const dutyListEl = document.getElementById("duty-list");
     let activeFilter = "all";
     let selectedDutyTitle = null;
@@ -1212,57 +1240,13 @@
     });
     renderDuties();
 
-    // Render Interactive Board Timeline + Pawn + Die Roller
+    // Render Hiring Timeline Tiles
     const tabsEl = document.getElementById("timeline-tabs");
     const detailEl = document.getElementById("stage-detail");
-    const pawnEl = document.getElementById("game-pawn");
-    const trackWrapEl = document.querySelector(".timeline-track-wrap");
-    const diePipsEl = document.getElementById("die-pips");
-    const dieSvgEl = document.getElementById("game-die");
-    const dieNumEl = document.getElementById("die-readout-num");
-    const dieSubEl = document.getElementById("die-readout-sub");
-    const rollDieBtn = document.getElementById("roll-die-btn");
-
-    const PIP_LAYOUTS = {
-      1: [[34, 34]],
-      2: [[21, 21], [47, 47]],
-      3: [[21, 21], [34, 34], [47, 47]],
-      4: [[21, 21], [47, 21], [21, 47], [47, 47]],
-      5: [[21, 21], [47, 21], [34, 34], [21, 47], [47, 47]],
-      6: [[21, 19], [47, 19], [21, 34], [47, 34], [21, 49], [47, 49]],
-    };
-
-    function drawDieFace(value) {
-      if (!diePipsEl) return;
-      diePipsEl.innerHTML = "";
-      const coords = PIP_LAYOUTS[value] || PIP_LAYOUTS[1];
-      coords.forEach(([cx, cy]) => {
-        const pip = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        pip.setAttribute("cx", String(cx));
-        pip.setAttribute("cy", String(cy));
-        pip.setAttribute("r", "4.8");
-        diePipsEl.appendChild(pip);
-      });
-    }
-    drawDieFace(1);
-
     let activeStageIdx = 0;
-
-    function positionPawnToTab(tabBtn) {
-      if (!pawnEl || !trackWrapEl || !tabBtn) return;
-      const trackRect = trackWrapEl.getBoundingClientRect();
-      const tabRect = tabBtn.getBoundingClientRect();
-      const pawnWidth = pawnEl.getBoundingClientRect().width || 34;
-      const centerX = tabRect.left - trackRect.left + tabRect.width / 2 - pawnWidth / 2;
-      const maxX = Math.max(0, trackRect.width - pawnWidth);
-      const clampedX = Math.min(maxX, Math.max(0, centerX));
-      pawnEl.style.transform = `translateX(${Math.round(clampedX)}px)`;
-    }
 
     function renderTimeline() {
       tabsEl.innerHTML = "";
-      let activeBtnEl = null;
-
       JOB.timeline.forEach((step, idx) => {
         const isSelected = idx === activeStageIdx;
         const btn = document.createElement("button");
@@ -1272,38 +1256,28 @@
         btn.setAttribute("aria-selected", String(isSelected));
         btn.className = "stage-btn" + (isSelected ? " active" : "");
 
-        const code = document.createElement("span");
-        code.className = "stage-space-code";
-        code.textContent = `Space 0${idx + 1}`;
-
         const name = document.createElement("span");
         name.className = "stage-name";
-        name.textContent = step.stage;
+        name.textContent = `${idx + 1}. ${step.stage}`;
 
         const win = document.createElement("span");
         win.className = "stage-win";
         win.textContent = step.window;
 
-        btn.append(code, name, win);
-        if (isSelected) activeBtnEl = btn;
-
+        btn.append(name, win);
         btn.addEventListener("click", () => {
           activeStageIdx = idx;
-          dieNumEl.textContent = `Space 0${idx + 1}`;
-          dieSubEl.textContent = step.stage;
           renderTimeline();
         });
         tabsEl.appendChild(btn);
       });
-
-      requestAnimationFrame(() => positionPawnToTab(activeBtnEl));
 
       const current = JOB.timeline[activeStageIdx];
       detailEl.setAttribute("aria-labelledby", `stage-tab-${activeStageIdx}`);
       detailEl.innerHTML = "";
       const meta = document.createElement("div");
       meta.className = "stage-box-meta";
-      meta.textContent = `Space 0${activeStageIdx + 1} · ${current.status} · ${current.window}`;
+      meta.textContent = `Stage 0${activeStageIdx + 1} · ${current.status} · ${current.window}`;
 
       const desc = document.createElement("p");
       desc.className = "stage-box-desc";
@@ -1311,28 +1285,6 @@
 
       detailEl.append(meta, desc);
     }
-
-    if (rollDieBtn) {
-      rollDieBtn.addEventListener("click", () => {
-        const rolled = Math.floor(Math.random() * 6) + 1;
-        drawDieFace(rolled);
-        if (!prefersReducedMotion && dieSvgEl) {
-          dieSvgEl.classList.remove("rolling");
-          void dieSvgEl.offsetWidth;
-          dieSvgEl.classList.add("rolling");
-        }
-        activeStageIdx = (activeStageIdx + rolled) % JOB.timeline.length;
-        const landedStage = JOB.timeline[activeStageIdx];
-        dieNumEl.textContent = `Rolled ${rolled}`;
-        dieSubEl.textContent = `Moved to Space 0${activeStageIdx + 1}: ${landedStage.stage}`;
-        renderTimeline();
-      });
-    }
-
-    window.addEventListener("resize", () => {
-      const currentTab = document.getElementById(`stage-tab-${activeStageIdx}`);
-      positionPawnToTab(currentTab);
-    });
     renderTimeline();
 
     // Copy Link Button with fallback

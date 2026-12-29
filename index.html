@@ -156,6 +156,14 @@
 
     .btn-apply-solid:hover { background: var(--primary-hover); }
 
+    .btn-secondary-solid {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+    }
+
+    .btn-secondary-solid:hover { background: #f8fafc; }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -431,6 +439,13 @@
       padding: 1.5rem;
     }
 
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -551,6 +566,9 @@
         <a class="btn btn-primary" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
           Apply Now
         </a>
+        <a class="btn btn-ghost" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
+          Engineering Dept.
+        </a>
         <button class="btn btn-ghost" id="copy-link-btn" type="button">
           Copy Link
         </button>
@@ -615,9 +633,14 @@
         <h2>Interested in joining {{ORGANIZATION}} — {{DEPARTMENT}}?</h2>
         <p class="sub">{{SCHEDULE}} in {{LOCATION}} · Flexible college dates · No overnight travel.</p>
       </div>
-      <a class="btn btn-apply-solid" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
-        Submit Application
-      </a>
+      <div class="cta-actions">
+        <a class="btn btn-secondary-solid" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
+          Visit Engineering Department
+        </a>
+        <a class="btn btn-apply-solid" href="{{APPLY_URL}}" target="_blank" rel="noopener noreferrer">
+          Submit Application
+        </a>
+      </div>
     </section>
   </main>
 

@@ -13,6 +13,7 @@ STATIC_DIR = BASE_DIR / "static"
 INTERNSHIP_DATA = {
     "title": "Summer 2027 Engineering Intern",
     "department": "Engineering Department",
+    "department_url": "https://www.masoncity.net/17955/engineering",
     "organization": "City of Mason City, IA",
     "term": "Summer 2027",
     "location": "Mason City, IA",
@@ -193,6 +194,7 @@ def build_page_html() -> str:
         "{{TITLE}}": html.escape(INTERNSHIP_DATA["title"]),
         "{{ORGANIZATION}}": html.escape(INTERNSHIP_DATA["organization"]),
         "{{DEPARTMENT}}": html.escape(INTERNSHIP_DATA["department"]),
+        "{{DEPT_URL}}": html.escape(INTERNSHIP_DATA["department_url"], quote=True),
         "{{TERM}}": html.escape(INTERNSHIP_DATA["term"]),
         "{{LOCATION}}": html.escape(INTERNSHIP_DATA["location"]),
         "{{SCHEDULE}}": html.escape(INTERNSHIP_DATA["schedule"]),

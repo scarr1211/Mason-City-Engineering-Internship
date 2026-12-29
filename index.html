@@ -306,6 +306,51 @@
       margin-top: 0.25rem;
     }
 
+    .pillar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+
+    .pillar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .pillar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pillar-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .pillar-water .pillar-dot { background: #0284c7; }
+    .pillar-water { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
+
+    .pillar-sewer .pillar-dot { background: #0d9488; }
+    .pillar-sewer { border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
+
+    .pillar-traffic .pillar-dot { background: #d97706; }
+    .pillar-traffic { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+
+    .pillar-streets .pillar-dot { background: #334155; }
+    .pillar-streets { border-color: #cbd5e1; background: #f1f5f9; color: #1e293b; }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
@@ -622,6 +667,12 @@
         page-break-inside: avoid;
       }
 
+      .pillar-pill {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #94a3b8 !important;
+      }
+
       .grid-2 {
         display: block;
       }
@@ -808,6 +859,67 @@
       applyTheme(nextTheme);
     });
 
+    // Infrastructure Pillar Mini-Badges
+    const INFRA_PILLARS = [
+      {
+        key: "water",
+        label: "Water",
+        iconPath: "M12 2.75C12 2.75 5.5 10.2 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.75 12 2.75Z",
+      },
+      {
+        key: "sewer",
+        label: "Sewer",
+        iconPath: "M4 8h16M4 16h16M9 8v8M15 8v8",
+      },
+      {
+        key: "traffic",
+        label: "Traffic",
+        iconPath: "M12 3v18M6 7h12M6 17h12M8.5 12h7",
+      },
+      {
+        key: "streets",
+        label: "Streets",
+        iconPath: "M7 3 4 21M17 3l3 18M12 4v4M12 11v3M12 17v4",
+      },
+    ];
+
+    function createPillarBadges() {
+      const wrap = document.createElement("div");
+      wrap.className = "pillar-pills";
+      wrap.setAttribute("aria-label", "Core infrastructure areas");
+
+      INFRA_PILLARS.forEach((pillar) => {
+        const pill = document.createElement("span");
+        pill.className = `pillar-pill pillar-${pillar.key}`;
+
+        const dot = document.createElement("span");
+        dot.className = "pillar-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2.2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.classList.add("pillar-icon");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", pillar.iconPath);
+        svg.appendChild(path);
+
+        const text = document.createElement("span");
+        text.textContent = pillar.label;
+
+        pill.append(dot, svg, text);
+        wrap.appendChild(pill);
+      });
+
+      return wrap;
+    }
+
     // Render Logistics Cards
     const logisticsGridEl = document.getElementById("logistics-grid");
     JOB.logistics.forEach((item) => {
@@ -827,6 +939,9 @@
       d.textContent = item.detail;
 
       card.append(k, v, d);
+      if (item.label.toLowerCase().includes("infrastructure")) {
+        card.appendChild(createPillarBadges());
+      }
       logisticsGridEl.appendChild(card);
     });
 

@@ -14,93 +14,27 @@
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
-      --hero-bg: linear-gradient(135deg, #111827 0%, #1f2937 65%, #292524 100%);
-      --hero-text: #ffffff;
-      --hero-border: #334155;
-      --hero-subtext: #e2e8f0;
-      --hero-mission: #cbd5e1;
-      --badge-bg: rgba(245, 158, 11, 0.16);
-      --badge-text: #fde68a;
-      --badge-border: rgba(245, 158, 11, 0.42);
-      --logo-border: #f59e0b;
+      --asphalt: #111827;
+      --steel: #1f2937;
       --primary: #c2410c;
       --primary-hover: #9a3412;
       --primary-soft: #fff7ed;
       --primary-border: #fdba74;
-      --primary-btn-bg: #f59e0b;
-      --primary-btn-hover: #fbbf24;
-      --primary-btn-text: #111827;
-      --ghost-btn-bg: rgba(255, 255, 255, 0.08);
-      --ghost-btn-hover: rgba(255, 255, 255, 0.16);
-      --ghost-btn-text: #ffffff;
-      --ghost-btn-border: rgba(255, 255, 255, 0.26);
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
       --accent-border: #99f6e4;
       --amber: #b45309;
       --amber-soft: #fef3c7;
       --amber-border: #fcd34d;
-      --top-stripe: repeating-linear-gradient(
+      --safety-gold: #f59e0b;
+      --hazard-stripe: repeating-linear-gradient(
         -45deg,
         #f59e0b,
         #f59e0b 10px,
         #111827 10px,
         #111827 20px
       );
-      --card-accent: #f59e0b;
-      --filter-active-bg: #111827;
-      --filter-active-text: #ffffff;
       --shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.22);
-    }
-
-    :root[data-theme="blueprint"] {
-      --bg: #eef5fc;
-      --grid-line: rgba(29, 78, 216, 0.11);
-      --grid-size: 20px 20px;
-      --surface: #f9fcff;
-      --surface-subtle: #eff6ff;
-      --text: #0f294a;
-      --muted: #3b5978;
-      --border: #bfdbfe;
-      --hero-bg: linear-gradient(135deg, #e0effe 0%, #cfe4fc 65%, #dbeafe 100%);
-      --hero-text: #0c2d57;
-      --hero-border: #93c5fd;
-      --hero-subtext: #1e3a5f;
-      --hero-mission: #2b4c7e;
-      --badge-bg: rgba(29, 78, 216, 0.1);
-      --badge-text: #1d4ed8;
-      --badge-border: rgba(29, 78, 216, 0.32);
-      --logo-border: #1d4ed8;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #e0f2fe;
-      --primary-border: #7dd3fc;
-      --primary-btn-bg: #1d4ed8;
-      --primary-btn-hover: #1e40af;
-      --primary-btn-text: #ffffff;
-      --ghost-btn-bg: rgba(255, 255, 255, 0.72);
-      --ghost-btn-hover: #ffffff;
-      --ghost-btn-text: #0f294a;
-      --ghost-btn-border: #93c5fd;
-      --accent: #0369a1;
-      --accent-soft: #e0f2fe;
-      --accent-border: #7dd3fc;
-      --amber: #1e40af;
-      --amber-soft: #dbeafe;
-      --amber-border: #93c5fd;
-      --top-stripe: repeating-linear-gradient(
-        90deg,
-        #1d4ed8 0px,
-        #1d4ed8 24px,
-        #0284c7 24px,
-        #0284c7 36px,
-        #93c5fd 36px,
-        #93c5fd 40px
-      );
-      --card-accent: #1d4ed8;
-      --filter-active-bg: #1d4ed8;
-      --filter-active-text: #ffffff;
-      --shadow: 0 10px 24px -16px rgba(29, 78, 216, 0.2);
     }
 
     * { box-sizing: border-box; }
@@ -126,12 +60,12 @@
     .hero {
       position: relative;
       overflow: hidden;
-      background: var(--hero-bg);
-      color: var(--hero-text);
+      background: linear-gradient(135deg, var(--asphalt) 0%, var(--steel) 65%, #292524 100%);
+      color: #ffffff;
       border-radius: 16px;
       padding: 2.35rem 2.25rem 2.15rem;
       box-shadow: var(--shadow);
-      border: 1px solid var(--hero-border);
+      border: 1px solid #334155;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -147,7 +81,7 @@
       left: 0;
       right: 0;
       height: 6px;
-      background: var(--top-stripe);
+      background: var(--hazard-stripe);
     }
 
     .hero-copy { max-width: 64ch; }
@@ -165,12 +99,12 @@
       height: 58px;
       object-fit: contain;
       background: #ffffff;
-      color: #0f172a;
+      color: var(--text);
       font-size: 0.72rem;
       line-height: 1.25;
       padding: 6px 8px;
       border-radius: 10px;
-      border: 2px solid var(--logo-border);
+      border: 2px solid var(--safety-gold);
       flex-shrink: 0;
     }
 
@@ -190,9 +124,9 @@
       text-transform: uppercase;
       padding: 0.28rem 0.7rem;
       border-radius: 6px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.42);
     }
 
     h1 {
@@ -204,7 +138,7 @@
 
     .hero p {
       margin: 0 0 0.55rem;
-      color: var(--hero-subtext);
+      color: #e2e8f0;
       font-size: 0.98rem;
     }
 
@@ -212,7 +146,7 @@
 
     .mission-line {
       font-size: 0.9rem !important;
-      color: var(--hero-mission) !important;
+      color: #cbd5e1 !important;
     }
 
     .hero-actions {
@@ -240,19 +174,19 @@
     .btn:active { transform: translateY(1px); }
 
     .btn-primary {
-      background: var(--primary-btn-bg);
-      color: var(--primary-btn-text);
+      background: var(--safety-gold);
+      color: var(--asphalt);
     }
 
-    .btn-primary:hover { background: var(--primary-btn-hover); }
+    .btn-primary:hover { background: #fbbf24; }
 
     .btn-ghost {
-      background: var(--ghost-btn-bg);
-      color: var(--ghost-btn-text);
-      border: 1px solid var(--ghost-btn-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
     }
 
-    .btn-ghost:hover { background: var(--ghost-btn-hover); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
 
     .btn-apply-solid {
       background: var(--primary);
@@ -262,12 +196,12 @@
     .btn-apply-solid:hover { background: var(--primary-hover); }
 
     .btn-secondary-solid {
-      background: var(--surface);
-      color: var(--text);
+      background: #ffffff;
+      color: var(--asphalt);
       border: 1px solid var(--border);
     }
 
-    .btn-secondary-solid:hover { background: var(--surface-subtle); }
+    .btn-secondary-solid:hover { background: #f8fafc; }
 
     .stats {
       display: grid;
@@ -279,7 +213,7 @@
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--card-accent);
+      border-top: 4px solid var(--safety-gold);
       border-radius: 12px;
       padding: 1.1rem 1.2rem;
       box-shadow: var(--shadow);
@@ -377,7 +311,7 @@
       gap: 0.75rem;
       margin-bottom: 1rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
     }
 
     h2 {
@@ -405,7 +339,7 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .check-item:hover { border-color: var(--primary); }
+    .check-item:hover { border-color: #94a3b8; }
 
     .check-item.checked {
       background: var(--accent-soft);
@@ -434,6 +368,10 @@
       background: var(--amber-soft);
       color: var(--amber);
       border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
 
     .fit-banner.ready {
@@ -451,6 +389,15 @@
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
+    }
+
+    .gear-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      transform-origin: center;
+      transition: transform 0.28s ease-out;
+      will-change: transform;
     }
 
     .perks-list {
@@ -481,9 +428,9 @@
     }
 
     .filter-btn.active {
-      background: var(--filter-active-bg);
-      color: var(--filter-active-text);
-      border-color: var(--filter-active-bg);
+      background: var(--asphalt);
+      color: #ffffff;
+      border-color: var(--asphalt);
     }
 
     .duty-list {
@@ -504,7 +451,7 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .duty-card:hover { border-color: var(--card-accent); }
+    .duty-card:hover { border-color: var(--safety-gold); }
     .duty-card.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
@@ -541,6 +488,27 @@
 
     .duty-card.selected .duty-note { display: block; color: var(--text); }
 
+    .timeline-track-wrap {
+      position: relative;
+      height: 36px;
+      margin-bottom: 0.35rem;
+      border-bottom: 2px dashed var(--border);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .timeline-rig {
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 54px;
+      height: 30px;
+      transform: translateX(0px);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
     .timeline-tabs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -557,11 +525,12 @@
       padding: 0.85rem;
       cursor: pointer;
       color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .stage-btn.active {
       border-color: var(--primary);
-      border-top: 3px solid var(--card-accent);
+      border-top: 3px solid var(--safety-gold);
       background: var(--primary-soft);
     }
 
@@ -571,7 +540,7 @@
     .stage-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--card-accent);
+      border-left: 4px solid var(--safety-gold);
       border-radius: 10px;
       padding: 1rem 1.15rem;
     }
@@ -594,7 +563,7 @@
       gap: 1rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 6px solid var(--card-accent);
+      border-left: 6px solid var(--safety-gold);
       border-radius: 14px;
       padding: 1.5rem;
       box-shadow: var(--shadow);
@@ -605,6 +574,21 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       align-items: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .check-item,
+      .duty-card,
+      .stage-btn,
+      .gear-icon,
+      .timeline-rig {
+        transition: none !important;
+      }
+
+      .gear-icon {
+        transform: none !important;
+      }
     }
 
     @media print {
@@ -652,8 +636,12 @@
       .filter-bar,
       .cta-box .btn,
       #copy-link-btn,
-      #theme-toggle-btn {
+      .timeline-track-wrap {
         display: none !important;
+      }
+
+      .gear-icon {
+        transform: none !important;
       }
 
       .stat,
@@ -740,9 +728,6 @@
         <a class="btn btn-ghost" href="{{DEPT_URL}}" target="_blank" rel="noopener noreferrer">
           Engineering Dept.
         </a>
-        <button class="btn btn-ghost" id="theme-toggle-btn" type="button" aria-pressed="false">
-          Theme: Construction
-        </button>
         <button class="btn btn-ghost" id="copy-link-btn" type="button">
           Copy Link
         </button>
@@ -760,7 +745,26 @@
           </div>
         </div>
         <div id="qual-list"></div>
-        <div class="fit-banner" id="fit-banner" role="status" aria-live="polite"></div>
+        <div class="fit-banner" id="fit-banner" role="status" aria-live="polite">
+          <span id="fit-banner-text"></span>
+          <svg
+            id="readiness-gear"
+            class="gear-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#111827"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              fill="#f59e0b"
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
+            />
+            <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#111827" />
+          </svg>
+        </div>
 
         <div style="margin-top: 1.25rem;">
           <h2>Knowledge &amp; Skills Self-Check</h2>
@@ -798,6 +802,20 @@
           <p class="sub">Select a stage to view what happens next.</p>
         </div>
       </div>
+      <div class="timeline-track-wrap" aria-hidden="true">
+        <svg id="timeline-rig" class="timeline-rig" viewBox="0 0 64 36" fill="none">
+          <!-- Excavator cab, boom, arm, bucket & tracks -->
+          <rect x="6" y="25" width="38" height="8" rx="4" fill="#111827" />
+          <circle cx="13" cy="29" r="2.2" fill="#f59e0b" />
+          <circle cx="25" cy="29" r="2.2" fill="#f59e0b" />
+          <circle cx="37" cy="29" r="2.2" fill="#f59e0b" />
+          <rect x="11" y="14" width="18" height="11" rx="2" fill="#f59e0b" stroke="#111827" stroke-width="1.6" />
+          <rect x="21" y="16" width="6" height="5" rx="1" fill="#e0f2fe" stroke="#111827" stroke-width="1.2" />
+          <path d="M29 19 L43 9 L51 20" stroke="#111827" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M29 19 L43 9 L51 20" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M51 20 L57 23 L54 29 L48 26 Z" fill="#f59e0b" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
+      </div>
       <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Hiring stages"></div>
       <div class="stage-box" id="stage-detail" role="tabpanel" aria-live="polite"></div>
     </section>
@@ -820,44 +838,7 @@
 
   <script>
     const JOB = {{JOB_DATA_JSON}};
-
-    // Theme Switcher (Construction <-> Light Blueprint)
-    const THEME_STORAGE_KEY = "mason_city_intern_theme";
-    const themeToggleBtn = document.getElementById("theme-toggle-btn");
-
-    function applyTheme(theme) {
-      const isBlueprint = theme === "blueprint";
-      if (isBlueprint) {
-        document.documentElement.setAttribute("data-theme", "blueprint");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
-      themeToggleBtn.setAttribute("aria-pressed", String(isBlueprint));
-      themeToggleBtn.textContent = isBlueprint ? "Theme: Blueprint" : "Theme: Construction";
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, isBlueprint ? "blueprint" : "construction");
-      } catch {
-        // Ignore storage restrictions
-      }
-    }
-
-    let savedTheme = "construction";
-    try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored === "blueprint" || stored === "construction") {
-        savedTheme = stored;
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-    applyTheme(savedTheme);
-
-    themeToggleBtn.addEventListener("click", () => {
-      const nextTheme = document.documentElement.getAttribute("data-theme") === "blueprint"
-        ? "construction"
-        : "blueprint";
-      applyTheme(nextTheme);
-    });
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Infrastructure Pillar Mini-Badges
     const INFRA_PILLARS = [
@@ -945,22 +926,56 @@
       logisticsGridEl.appendChild(card);
     });
 
-    // Render Qualifications Checklist
+    // Rotating Gear tied to Checklist Progress + Scroll
+    const gearEl = document.getElementById("readiness-gear");
     const qualListEl = document.getElementById("qual-list");
     const fitBannerEl = document.getElementById("fit-banner");
+    const fitBannerTextEl = document.getElementById("fit-banner-text");
+    const skillsListEl = document.getElementById("skills-list");
+    const skillsBannerEl = document.getElementById("skills-banner");
     const checkedQualIds = new Set();
+    const checkedSkills = new Set();
+    let scrollAngle = 0;
+
+    function syncGearRotation() {
+      if (!gearEl || prefersReducedMotion) return;
+      const totalChecks = JOB.qualifications.length + JOB.skills.length;
+      const doneChecks = checkedQualIds.size + checkedSkills.size;
+      const checkAngle = totalChecks > 0 ? (doneChecks / totalChecks) * 180 : 0;
+      gearEl.style.transform = `rotate(${Math.round(checkAngle + scrollAngle)}deg)`;
+    }
 
     function updateFitBanner() {
       const total = JOB.qualifications.length;
       const count = checkedQualIds.size;
       if (count === total) {
-        fitBannerEl.textContent = `Meets all ${total} listed requirements — ready to apply.`;
+        fitBannerTextEl.textContent = `Meets all ${total} listed requirements — ready to apply.`;
         fitBannerEl.classList.add("ready");
       } else {
-        fitBannerEl.textContent = `${count} of ${total} listed requirements checked.`;
+        fitBannerTextEl.textContent = `${count} of ${total} listed requirements checked.`;
         fitBannerEl.classList.remove("ready");
       }
+      syncGearRotation();
     }
+
+    function updateSkillsBanner() {
+      const total = JOB.skills.length;
+      const count = checkedSkills.size;
+      skillsBannerEl.textContent = `${count} of ${total} knowledge & skills items checked.`;
+      syncGearRotation();
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (prefersReducedMotion) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        scrollAngle = ratio * 240;
+        syncGearRotation();
+      },
+      { passive: true }
+    );
 
     JOB.qualifications.forEach((q) => {
       const item = document.createElement("label");
@@ -993,17 +1008,6 @@
       qualListEl.appendChild(item);
     });
     updateFitBanner();
-
-    // Render Interactive Knowledge & Skills Checklist
-    const skillsListEl = document.getElementById("skills-list");
-    const skillsBannerEl = document.getElementById("skills-banner");
-    const checkedSkills = new Set();
-
-    function updateSkillsBanner() {
-      const total = JOB.skills.length;
-      const count = checkedSkills.size;
-      skillsBannerEl.textContent = `${count} of ${total} knowledge & skills items checked.`;
-    }
 
     JOB.skills.forEach((s, idx) => {
       const item = document.createElement("label");
@@ -1097,13 +1101,28 @@
     });
     renderDuties();
 
-    // Render Interactive Timeline
+    // Render Interactive Timeline + Sliding Construction Equipment
     const tabsEl = document.getElementById("timeline-tabs");
     const detailEl = document.getElementById("stage-detail");
+    const rigEl = document.getElementById("timeline-rig");
+    const trackWrapEl = document.querySelector(".timeline-track-wrap");
     let activeStageIdx = 0;
+
+    function positionEquipmentToTab(tabBtn) {
+      if (!rigEl || !trackWrapEl || !tabBtn) return;
+      const trackRect = trackWrapEl.getBoundingClientRect();
+      const tabRect = tabBtn.getBoundingClientRect();
+      const rigWidth = rigEl.getBoundingClientRect().width || 54;
+      const centerX = tabRect.left - trackRect.left + tabRect.width / 2 - rigWidth / 2;
+      const maxX = Math.max(0, trackRect.width - rigWidth);
+      const clampedX = Math.min(maxX, Math.max(0, centerX));
+      rigEl.style.transform = `translateX(${Math.round(clampedX)}px)`;
+    }
 
     function renderTimeline() {
       tabsEl.innerHTML = "";
+      let activeBtnEl = null;
+
       JOB.timeline.forEach((step, idx) => {
         const isSelected = idx === activeStageIdx;
         const btn = document.createElement("button");
@@ -1122,12 +1141,16 @@
         win.textContent = step.window;
 
         btn.append(name, win);
+        if (isSelected) activeBtnEl = btn;
+
         btn.addEventListener("click", () => {
           activeStageIdx = idx;
           renderTimeline();
         });
         tabsEl.appendChild(btn);
       });
+
+      requestAnimationFrame(() => positionEquipmentToTab(activeBtnEl));
 
       const current = JOB.timeline[activeStageIdx];
       detailEl.setAttribute("aria-labelledby", `stage-tab-${activeStageIdx}`);
@@ -1142,6 +1165,11 @@
 
       detailEl.append(meta, desc);
     }
+
+    window.addEventListener("resize", () => {
+      const currentTab = document.getElementById(`stage-tab-${activeStageIdx}`);
+      positionEquipmentToTab(currentTab);
+    });
     renderTimeline();
 
     // Copy Link Button with fallback

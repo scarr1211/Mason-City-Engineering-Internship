@@ -3,10 +3,12 @@ import json
 import os
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from mimetypes import guess_type
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_PATH = BASE_DIR / "index.html"
+STATIC_DIR = BASE_DIR / "static"
 
 INTERNSHIP_DATA = {
     "title": "Summer 2027 Engineering Intern",
@@ -158,6 +160,12 @@ INTERNSHIP_DATA = {
 }
 
 
+def get_logo_url() -> str:
+    logo_name = os.environ.get("LOGO_FILENAME", "Picture1.png").strip() or "Picture1.png"
+    safe_name = Path(logo_name).name
+    return f"/static/{safe_name}"
+
+
 @lru_cache(maxsize=1)
 def _read_template_cached(mtime_ns: int) -> str:
     return TEMPLATE_PATH.read_text(encoding="utf-8")
@@ -191,6 +199,7 @@ def build_page_html() -> str:
         "{{APPLY_URL}}": html.escape(INTERNSHIP_DATA["apply_url"], quote=True),
         "{{MISSION}}": html.escape(INTERNSHIP_DATA["mission"]),
         "{{SUMMARY}}": html.escape(INTERNSHIP_DATA["summary"]),
+        "{{LOGO_URL}}": html.escape(get_logo_url(), quote=True),
         "{{JOB_DATA_JSON}}": serialize_job_data(INTERNSHIP_DATA),
     }
     rendered = template
@@ -207,8 +216,36 @@ class InternshipHandler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Cache-Control", "no-store")
 
+    def _serve_static(self, request_path: str) -> bool:
+        if not request_path.startswith("/static/"):
+            return False
+
+        rel_path = request_path.removeprefix("/static/")
+        static_root = STATIC_DIR.resolve()
+        target = (static_root / rel_path).resolve()
+
+        if static_root not in target.parents or not target.is_file():
+            body = b"Not found"
+            self.send_response(404)
+            self._send_common_headers("text/plain; charset=utf-8", len(body))
+            self.end_headers()
+            self.wfile.write(body)
+            return True
+
+        content_type, _ = guess_type(str(target))
+        body = target.read_bytes()
+        self.send_response(200)
+        self._send_common_headers(content_type or "application/octet-stream", len(body))
+        self.end_headers()
+        self.wfile.write(body)
+        return True
+
     def do_GET(self) -> None:
         request_path = self.path.split("?", 1)[0]
+
+        if self._serve_static(request_path):
+            return
+
         if request_path not in ("/", "/index.html"):
             body = b"Not found"
             self.send_response(404)

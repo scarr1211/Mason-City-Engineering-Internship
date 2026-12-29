@@ -6,35 +6,27 @@
   <title>{{TITLE}} — {{ORGANIZATION}}</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --grid-line: rgba(15, 23, 42, 0.045);
-      --grid-size: 24px 24px;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --asphalt: #0f172a;
-      --steel: #1e293b;
-      --primary: #c2410c;
-      --primary-hover: #9a3412;
-      --primary-soft: #fff7ed;
-      --primary-border: #fdba74;
-      --accent: #0f766e;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
-      --amber-border: #fcd34d;
-      --safety-gold: #f59e0b;
-      --hazard-stripe: repeating-linear-gradient(
-        -45deg,
-        #f59e0b,
-        #f59e0b 12px,
-        #0f172a 12px,
-        #0f172a 24px
-      );
-      --shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.25);
+      --felt: #14532d;
+      --felt-dark: #052e16;
+      --board-bg: #f5efe2;
+      --board-grid: rgba(120, 53, 15, 0.06);
+      --card-surface: #fffdf9;
+      --card-subtle: #faf4e8;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #d6c7a9;
+      --brass: #d97706;
+      --brass-bright: #f59e0b;
+      --brass-soft: #fef3c7;
+      --brass-border: #fbbf24;
+      --crimson: #b91c1c;
+      --crimson-hover: #991b1b;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --shadow: 0 12px 26px -16px rgba(28, 25, 23, 0.28);
     }
 
     * { box-sizing: border-box; }
@@ -42,12 +34,12 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      background-color: var(--board-bg);
       background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: var(--grid-size);
-      color: var(--text);
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
       line-height: 1.55;
     }
 
@@ -57,31 +49,37 @@
       padding: 1.75rem 1.25rem 4rem;
     }
 
-    .hero {
+    /* Gameboard Top Showcase */
+    .board-hero {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(125deg, #090d16 0%, var(--asphalt) 48%, #27272a 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 2.5rem 2.25rem 2.25rem;
-      box-shadow: var(--shadow);
-      border: 1px solid #334155;
+      background: linear-gradient(145deg, var(--felt-dark) 0%, var(--felt) 58%, #166534 100%);
+      color: #fffbeb;
+      border-radius: 20px;
+      padding: 2.35rem 2.25rem 2.15rem;
+      border: 4px solid var(--brass-bright);
+      box-shadow: var(--shadow), inset 0 0 0 2px rgba(255, 251, 235, 0.16);
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.9fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
       align-items: center;
       gap: 2rem;
       margin-bottom: 1.5rem;
     }
 
-    .hero::before {
-      content: "";
+    .board-corner {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: var(--hazard-stripe);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(5, 46, 22, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
     }
+
+    .corner-tl { top: 10px; left: 14px; }
+    .corner-tr { top: 10px; right: 14px; }
 
     .hero-copy {
       max-width: 64ch;
@@ -102,131 +100,126 @@
       height: 64px;
       object-fit: contain;
       background: #ffffff;
-      color: var(--text);
+      color: var(--ink);
       font-size: 0.72rem;
       line-height: 1.25;
       padding: 6px 8px;
-      border-radius: 10px;
-      border: 2px solid var(--safety-gold);
+      border-radius: 12px;
+      border: 3px solid var(--brass-bright);
       flex-shrink: 0;
     }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.3rem 0.72rem;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
     }
 
     h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .board-hero p {
       margin: 0 0 0.55rem;
-      font-size: clamp(1.85rem, 3.8vw, 2.65rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      color: #dcfce7;
+      font-size: 0.98rem;
     }
 
-    .hero p {
-      margin: 0 0 0.6rem;
-      color: #e2e8f0;
-      font-size: 1rem;
-    }
-
-    .hero p:last-child { margin-bottom: 0; }
+    .board-hero p:last-child { margin-bottom: 0; }
 
     .mission-line {
-      font-size: 0.92rem !important;
-      color: #cbd5e1 !important;
+      font-size: 0.9rem !important;
+      color: #bbf7d0 !important;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       align-items: center;
       margin-top: 1.2rem;
     }
 
-    .hero-stage {
-      position: relative;
-      z-index: 1;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 14px;
-      padding: 0.85rem 0.95rem 0.75rem;
+    /* Dice Roller Box inside Hero */
+    .dice-panel {
+      background: var(--card-surface);
+      color: var(--ink);
+      border: 2px solid var(--brass-bright);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
 
-    .hero-stage-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
+    .dice-panel-title {
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fbbf24;
-      margin-bottom: 0.45rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
     }
 
-    .hero-scene-svg {
-      width: 100%;
-      height: auto;
-      max-height: 210px;
-      display: block;
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
     }
 
-    .boom-arm {
-      transform-origin: 122px 96px;
-      animation: boomSweep 4.4s ease-in-out infinite;
+    .die-svg {
+      width: 68px;
+      height: 68px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .truck-unit {
-      animation: truckRoll 5.6s ease-in-out infinite;
+    .die-svg.rolling {
+      animation: dieShake 0.42s ease-in-out;
     }
 
-    .wheel-spin {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wheelTurn 2.2s linear infinite;
+    @keyframes dieShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.08); }
+      50% { transform: rotate(14deg) scale(1.12); }
+      75% { transform: rotate(-8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
     }
 
-    .hero-gear {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: gearSpin 8s linear infinite;
+    .die-readout {
+      text-align: left;
     }
 
-    @keyframes boomSweep {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-9deg); }
+    .die-roll-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--felt);
+      line-height: 1.1;
     }
 
-    @keyframes truckRoll {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(-14px); }
-    }
-
-    @keyframes wheelTurn {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes gearSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .die-roll-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
     }
 
     .btn {
@@ -234,10 +227,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.85rem 1.35rem;
+      padding: 0.82rem 1.3rem;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
@@ -247,35 +240,45 @@
     .btn:active { transform: translateY(1px); }
 
     .btn-primary {
-      background: var(--safety-gold);
-      color: var(--asphalt);
+      background: var(--brass-bright);
+      color: var(--ink);
     }
 
     .btn-primary:hover { background: #fbbf24; }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .btn-roll {
+      width: 100%;
+      background: var(--felt);
+      color: #ffffff;
+      padding: 0.72rem 1rem;
+    }
+
+    .btn-roll:hover { background: var(--felt-dark); }
 
     .btn-apply-solid {
-      background: var(--primary);
+      background: var(--crimson);
       color: #ffffff;
     }
 
-    .btn-apply-solid:hover { background: var(--primary-hover); }
+    .btn-apply-solid:hover { background: var(--crimson-hover); }
 
     .btn-secondary-solid {
-      background: #ffffff;
-      color: var(--asphalt);
+      background: var(--card-surface);
+      color: var(--ink);
       border: 1px solid var(--border);
     }
 
-    .btn-secondary-solid:hover { background: #f8fafc; }
+    .btn-secondary-solid:hover { background: var(--card-subtle); }
 
+    /* Logistics Tiles */
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -284,18 +287,18 @@
     }
 
     .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--safety-gold);
-      border-radius: 12px;
+      background: var(--card-surface);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--brass);
+      border-radius: 14px;
       padding: 1.1rem 1.2rem;
       box-shadow: var(--shadow);
     }
 
     .stat-k {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
       font-weight: 800;
       margin-bottom: 0.2rem;
@@ -303,8 +306,8 @@
 
     .stat-v {
       font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 800;
+      color: var(--ink);
     }
 
     .stat-d {
@@ -317,7 +320,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin-top: 0.55rem;
+      margin-top: 0.6rem;
     }
 
     .pillar-pill {
@@ -326,11 +329,11 @@
       gap: 0.32rem;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.2rem 0.5rem;
+      padding: 0.2rem 0.52rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
+      background: var(--card-subtle);
+      color: var(--ink);
     }
 
     .pillar-dot {
@@ -355,8 +358,8 @@
     .pillar-traffic .pillar-dot { background: #d97706; }
     .pillar-traffic { border-color: #fde68a; background: #fffbeb; color: #b45309; }
 
-    .pillar-streets .pillar-dot { background: #334155; }
-    .pillar-streets { border-color: #cbd5e1; background: #f1f5f9; color: #1e293b; }
+    .pillar-streets .pillar-dot { background: #292524; }
+    .pillar-streets { border-color: #d6d3d1; background: #f5f5f4; color: #1c1917; }
 
     .grid-2 {
       display: grid;
@@ -366,9 +369,9 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--card-surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
       padding: 1.5rem;
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
@@ -384,7 +387,7 @@
       gap: 0.75rem;
       margin-bottom: 1rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 2px dashed var(--border);
     }
 
     h2 {
@@ -400,9 +403,9 @@
     }
 
     .check-item {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card-subtle);
+      border-radius: 12px;
       padding: 0.8rem 0.95rem;
       margin-bottom: 0.6rem;
       display: flex;
@@ -412,35 +415,35 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .check-item:hover { border-color: #94a3b8; }
+    .check-item:hover { border-color: var(--brass); }
 
     .check-item.checked {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
     }
 
     .check-item input[type="checkbox"] {
       margin-top: 0.2rem;
       width: 1.05rem;
       height: 1.05rem;
-      accent-color: var(--primary);
+      accent-color: var(--emerald);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .qual-label { font-weight: 600; color: var(--text); font-size: 0.94rem; }
+    .qual-label { font-weight: 700; color: var(--ink); font-size: 0.94rem; }
     .qual-detail { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
-    .skill-label { font-weight: 500; color: var(--text); font-size: 0.92rem; }
+    .skill-label { font-weight: 600; color: var(--ink); font-size: 0.92rem; }
 
     .fit-banner {
       margin-top: 0.75rem;
       padding: 0.8rem 1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 700;
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
+      background: var(--brass-soft);
+      color: #92400e;
+      border: 1.5px solid var(--brass-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -448,20 +451,20 @@
     }
 
     .fit-banner.ready {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
     }
 
     .skills-banner {
       margin-top: 0.65rem;
-      padding: 0.7rem 0.95rem;
-      border-radius: 10px;
+      padding: 0.72rem 0.95rem;
+      border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
+      background: var(--card-subtle);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
     }
 
     .gear-icon {
@@ -483,6 +486,7 @@
       font-size: 0.92rem;
     }
 
+    /* Action Cards & Suit Filters */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -490,9 +494,9 @@
     }
 
     .filter-btn {
-      background: var(--surface-subtle);
+      background: var(--card-subtle);
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 999px;
       padding: 0.35rem 0.8rem;
       font-size: 0.82rem;
@@ -501,33 +505,35 @@
     }
 
     .filter-btn.active {
-      background: var(--asphalt);
+      background: var(--felt);
       color: #ffffff;
-      border-color: var(--asphalt);
+      border-color: var(--felt);
     }
 
     .duty-list {
       display: grid;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .duty-card {
       width: 100%;
       text-align: left;
       font: inherit;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 0.95rem;
-      background: var(--surface);
-      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--brass);
+      border-radius: 12px;
+      padding: 0.82rem 0.95rem;
+      background: var(--card-surface);
+      color: var(--ink);
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .duty-card:hover { border-color: var(--safety-gold); }
+    .duty-card:hover { border-color: var(--brass-bright); }
     .duty-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--felt);
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
     }
 
     .duty-top {
@@ -537,45 +543,46 @@
       gap: 0.5rem;
     }
 
-    .duty-title { font-weight: 600; font-size: 0.93rem; }
+    .duty-title { font-weight: 700; font-size: 0.93rem; }
 
     .tag {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       padding: 0.22rem 0.55rem;
       border-radius: 6px;
       white-space: nowrap;
     }
 
-    .tag-field { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
-    .tag-records { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .tag-field { background: var(--brass-soft); color: #92400e; border: 1px solid var(--brass-border); }
+    .tag-records { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
 
     .duty-note {
-      margin-top: 0.45rem;
+      margin-top: 0.48rem;
       font-size: 0.85rem;
       color: var(--muted);
       display: none;
     }
 
-    .duty-card.selected .duty-note { display: block; color: var(--text); }
+    .duty-card.selected .duty-note { display: block; color: var(--ink); }
 
+    /* Board Track & Pawn */
     .timeline-track-wrap {
       position: relative;
-      height: 36px;
-      margin-bottom: 0.35rem;
-      border-bottom: 2px dashed var(--border);
+      height: 38px;
+      margin-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: flex-end;
     }
 
-    .timeline-rig {
+    .game-pawn {
       position: absolute;
-      bottom: 2px;
+      bottom: 3px;
       left: 0;
-      width: 54px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       transform: translateX(0px);
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
@@ -592,41 +599,49 @@
     .stage-btn {
       text-align: left;
       font: inherit;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--card-subtle);
+      border: 2px solid var(--border);
+      border-radius: 12px;
       padding: 0.85rem;
       cursor: pointer;
-      color: var(--text);
+      color: var(--ink);
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .stage-btn.active {
-      border-color: var(--primary);
-      border-top: 3px solid var(--safety-gold);
-      background: var(--primary-soft);
+      border-color: var(--felt);
+      background: var(--emerald-soft);
     }
 
-    .stage-name { font-weight: 700; font-size: 0.92rem; display: block; }
+    .stage-space-code {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stage-name { font-weight: 800; font-size: 0.93rem; display: block; margin-top: 0.1rem; }
     .stage-win { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 0.15rem; }
 
     .stage-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--safety-gold);
-      border-radius: 10px;
+      background: var(--card-subtle);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--felt);
+      border-radius: 12px;
       padding: 1rem 1.15rem;
     }
 
     .stage-box-meta {
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--emerald);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .stage-box-desc { margin: 0.35rem 0 0; color: var(--text); }
+    .stage-box-desc { margin: 0.35rem 0 0; color: var(--ink); }
 
     .cta-box {
       display: flex;
@@ -634,10 +649,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--safety-gold);
-      border-radius: 14px;
+      background: var(--card-surface);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--crimson);
+      border-radius: 16px;
       padding: 1.5rem;
       box-shadow: var(--shadow);
     }
@@ -650,13 +665,9 @@
     }
 
     @media (max-width: 860px) {
-      .hero {
+      .board-hero {
         grid-template-columns: 1fr;
-        padding: 2rem 1.4rem 1.75rem;
-      }
-
-      .hero-scene-svg {
-        max-height: 175px;
+        padding: 2.2rem 1.4rem 1.75rem;
       }
     }
 
@@ -666,20 +677,14 @@
       .duty-card,
       .stage-btn,
       .gear-icon,
-      .timeline-rig,
-      .boom-arm,
-      .truck-unit,
-      .wheel-spin,
-      .hero-gear {
+      .game-pawn,
+      .die-svg {
         transition: none !important;
         animation: none !important;
       }
 
       .gear-icon,
-      .boom-arm,
-      .truck-unit,
-      .wheel-spin,
-      .hero-gear {
+      .die-svg {
         transform: none !important;
       }
     }
@@ -697,7 +702,7 @@
         padding: 0;
       }
 
-      .hero {
+      .board-hero {
         display: block;
         background: #ffffff;
         color: #000000;
@@ -707,19 +712,20 @@
         border-radius: 8px;
       }
 
-      .hero::before,
-      .hero-stage,
+      .board-hero h1,
+      .board-hero p,
+      .mission-line {
+        color: #0f172a !important;
+      }
+
+      .board-corner,
+      .dice-panel,
       .hero-actions,
       .filter-bar,
       .cta-box .btn,
       #copy-link-btn,
       .timeline-track-wrap {
         display: none !important;
-      }
-
-      .hero p,
-      .mission-line {
-        color: #1e293b !important;
       }
 
       .badge {
@@ -793,7 +799,10 @@
 </head>
 <body>
   <main class="wrap">
-    <section class="hero">
+    <section class="board-hero">
+      <span class="board-corner corner-tl">GO // SUMMER 2027</span>
+      <span class="board-corner corner-tr">MASON CITY BOARD</span>
+
       <div class="hero-copy">
         <div class="hero-brand">
           <img
@@ -825,68 +834,21 @@
         </div>
       </div>
 
-      <div class="hero-stage" aria-hidden="true">
-        <div class="hero-stage-label">
-          <span>Public Works &amp; Field Ops</span>
-          <span>Mason City, IA</span>
+      <div class="dice-panel">
+        <div class="dice-panel-title">Timeline Turn Die</div>
+        <div class="dice-stage">
+          <svg id="game-die" class="die-svg" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="60" height="60" rx="14" fill="#fffdf9" stroke="#1c1917" stroke-width="3" />
+            <g id="die-pips" fill="#b91c1c"></g>
+          </svg>
+          <div class="die-readout">
+            <div class="die-roll-num" id="die-readout-num">Space 01</div>
+            <div class="die-roll-sub" id="die-readout-sub">Roll to move pawn along timeline</div>
+          </div>
         </div>
-        <svg class="hero-scene-svg" viewBox="0 0 360 165" fill="none">
-          <!-- Blueprint reference grid inside scene -->
-          <path d="M0 33H360M0 66H360M0 99H360M0 132H360M72 0V165M144 0V165M216 0V165M288 0V165" stroke="#334155" stroke-width="0.75" stroke-dasharray="3 3" />
-
-          <!-- Rotating top-right engineering gear -->
-          <g class="hero-gear">
-            <path
-              fill="#f59e0b"
-              stroke="#0f172a"
-              stroke-width="1.5"
-              d="M312 18l2.2 6.4a13.5 13.5 0 0 1 4.1 1.7l5.8-3.4 4.8 4.8-3.4 5.8c.7 1.3 1.3 2.7 1.7 4.1L339.6 39v6.8l-6.4 2.2a13.5 13.5 0 0 1-1.7 4.1l3.4 5.8-4.8 4.8-5.8-3.4a13.5 13.5 0 0 1-4.1 1.7L312 67.6h-6.8l-2.2-6.4a13.5 13.5 0 0 1-4.1-1.7l-5.8 3.4-4.8-4.8 3.4-5.8a13.5 13.5 0 0 1-1.7-4.1L275 45.8V39l6.4-2.2a13.5 13.5 0 0 1 1.7-4.1l-3.4-5.8 4.8-4.8 5.8 3.4a13.5 13.5 0 0 1 4.1-1.7l2.2-6.4h6.8z"
-            />
-            <circle cx="308.6" cy="42.4" r="7.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
-          </g>
-
-          <!-- Grade & site ground line -->
-          <rect x="0" y="138" width="360" height="27" fill="#1e293b" />
-          <line x1="0" y1="138" x2="360" y2="138" stroke="#f59e0b" stroke-width="3" />
-          <path d="M18 148h28M66 148h28M114 148h28M162 148h28M210 148h28M258 148h28M306 148h28" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 6" />
-
-          <!-- Excavator base & cab -->
-          <rect x="34" y="120" width="96" height="16" rx="8" fill="#090d16" stroke="#94a3b8" stroke-width="1.5" />
-          <g class="wheel-spin">
-            <circle cx="48" cy="128" r="5" fill="#f59e0b" />
-          </g>
-          <g class="wheel-spin">
-            <circle cx="82" cy="128" r="5" fill="#f59e0b" />
-          </g>
-          <g class="wheel-spin">
-            <circle cx="116" cy="128" r="5" fill="#f59e0b" />
-          </g>
-          <rect x="46" y="92" width="54" height="28" rx="4" fill="#f59e0b" stroke="#090d16" stroke-width="2" />
-          <rect x="76" y="97" width="17" height="12" rx="2" fill="#bae6fd" stroke="#090d16" stroke-width="1.4" />
-
-          <!-- Animated excavator boom & bucket -->
-          <g class="boom-arm">
-            <path d="M100 100 L158 52 L192 98" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M100 100 L158 52 L192 98" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M192 98 L212 108 L204 126 L183 117 Z" fill="#fbbf24" stroke="#090d16" stroke-width="2" stroke-linejoin="round" />
-          </g>
-
-          <!-- Animated dump / utility truck -->
-          <g class="truck-unit">
-            <path d="M234 94 L298 94 L292 114 L234 114 Z" fill="#d97706" stroke="#090d16" stroke-width="2" stroke-linejoin="round" />
-            <rect x="298" y="100" width="24" height="18" rx="3" fill="#f59e0b" stroke="#090d16" stroke-width="2" />
-            <rect x="306" y="103" width="11" height="8" rx="1" fill="#bae6fd" stroke="#090d16" stroke-width="1.2" />
-            <rect x="232" y="114" width="92" height="6" rx="2" fill="#090d16" />
-            <g class="wheel-spin">
-              <circle cx="250" cy="127" r="9" fill="#090d16" stroke="#e2e8f0" stroke-width="2" />
-              <circle cx="250" cy="127" r="3.5" fill="#f59e0b" />
-            </g>
-            <g class="wheel-spin">
-              <circle cx="306" cy="127" r="9" fill="#090d16" stroke="#e2e8f0" stroke-width="2" />
-              <circle cx="306" cy="127" r="3.5" fill="#f59e0b" />
-            </g>
-          </g>
-        </svg>
+        <button class="btn btn-roll" id="roll-die-btn" type="button">
+          Roll Die &amp; Advance
+        </button>
       </div>
     </section>
 
@@ -897,7 +859,7 @@
         <div class="card-head">
           <div>
             <h2>Requirements &amp; Fit Check</h2>
-            <p class="sub">Check baseline requirements to confirm eligibility.</p>
+            <p class="sub">Check baseline quest tiles to confirm eligibility.</p>
           </div>
         </div>
         <div id="qual-list"></div>
@@ -908,7 +870,7 @@
             class="gear-icon"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#111827"
+            stroke="#1c1917"
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -918,13 +880,13 @@
               fill="#f59e0b"
               d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
             />
-            <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#111827" />
+            <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1c1917" />
           </svg>
         </div>
 
         <div style="margin-top: 1.25rem;">
           <h2>Knowledge &amp; Skills Self-Check</h2>
-          <p class="sub">Check off skills you bring or feel ready to build.</p>
+          <p class="sub">Collect skill tokens you bring or plan to build.</p>
           <div id="skills-list" style="margin-top: 0.65rem;"></div>
           <div class="skills-banner" id="skills-banner" role="status" aria-live="polite"></div>
         </div>
@@ -934,12 +896,12 @@
         <div class="card-head">
           <div>
             <h2>Duties &amp; Responsibilities</h2>
-            <p class="sub">Filter by work area or click any duty for details.</p>
+            <p class="sub">Filter action cards by suit or click any card to inspect.</p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter duties">
-            <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All</button>
-            <button class="filter-btn" data-filter="field" aria-pressed="false" type="button">Field &amp; Site</button>
-            <button class="filter-btn" data-filter="records" aria-pressed="false" type="button">Records &amp; Office</button>
+            <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All Cards</button>
+            <button class="filter-btn" data-filter="field" aria-pressed="false" type="button">Field Suit</button>
+            <button class="filter-btn" data-filter="records" aria-pressed="false" type="button">Records Suit</button>
           </div>
         </div>
         <div class="duty-list" id="duty-list"></div>
@@ -954,21 +916,15 @@
     <section class="card">
       <div class="card-head">
         <div>
-          <h2>Application Dates &amp; Hiring Timeline</h2>
-          <p class="sub">Select a stage to view what happens next.</p>
+          <h2>Application Dates &amp; Hiring Timeline Board</h2>
+          <p class="sub">Click a board space or roll the die above to move your pawn.</p>
         </div>
       </div>
       <div class="timeline-track-wrap" aria-hidden="true">
-        <svg id="timeline-rig" class="timeline-rig" viewBox="0 0 64 36" fill="none">
-          <rect x="6" y="25" width="38" height="8" rx="4" fill="#111827" />
-          <circle cx="13" cy="29" r="2.2" fill="#f59e0b" />
-          <circle cx="25" cy="29" r="2.2" fill="#f59e0b" />
-          <circle cx="37" cy="29" r="2.2" fill="#f59e0b" />
-          <rect x="11" y="14" width="18" height="11" rx="2" fill="#f59e0b" stroke="#111827" stroke-width="1.6" />
-          <rect x="21" y="16" width="6" height="5" rx="1" fill="#e0f2fe" stroke="#111827" stroke-width="1.2" />
-          <path d="M29 19 L43 9 L51 20" stroke="#111827" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M29 19 L43 9 L51 20" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M51 20 L57 23 L54 29 L48 26 Z" fill="#f59e0b" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" />
+        <svg id="game-pawn" class="game-pawn" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="10" r="6" fill="#b91c1c" stroke="#1c1917" stroke-width="2" />
+          <path d="M11 26 L15 15 L21 15 L25 26 Z" fill="#dc2626" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <rect x="8" y="26" width="20" height="5" rx="2.5" fill="#f59e0b" stroke="#1c1917" stroke-width="1.8" />
         </svg>
       </div>
       <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Hiring stages"></div>
@@ -1104,10 +1060,10 @@
       const total = JOB.qualifications.length;
       const count = checkedQualIds.size;
       if (count === total) {
-        fitBannerTextEl.textContent = `Meets all ${total} listed requirements — ready to apply.`;
+        fitBannerTextEl.textContent = `All ${total} quest tiles cleared — ready to apply.`;
         fitBannerEl.classList.add("ready");
       } else {
-        fitBannerTextEl.textContent = `${count} of ${total} listed requirements checked.`;
+        fitBannerTextEl.textContent = `${count} of ${total} quest tiles cleared.`;
         fitBannerEl.classList.remove("ready");
       }
       syncGearRotation();
@@ -1116,7 +1072,7 @@
     function updateSkillsBanner() {
       const total = JOB.skills.length;
       const count = checkedSkills.size;
-      skillsBannerEl.textContent = `${count} of ${total} knowledge & skills items checked.`;
+      skillsBannerEl.textContent = `${count} of ${total} skill tokens collected.`;
       syncGearRotation();
     }
 
@@ -1198,7 +1154,7 @@
       perksListEl.appendChild(li);
     });
 
-    // Render Filterable & Interactive Duties
+    // Render Filterable & Interactive Action Cards
     const dutyListEl = document.getElementById("duty-list");
     let activeFilter = "all";
     let selectedDutyTitle = null;
@@ -1256,22 +1212,51 @@
     });
     renderDuties();
 
-    // Render Interactive Timeline + Sliding Construction Equipment
+    // Render Interactive Board Timeline + Pawn + Die Roller
     const tabsEl = document.getElementById("timeline-tabs");
     const detailEl = document.getElementById("stage-detail");
-    const rigEl = document.getElementById("timeline-rig");
+    const pawnEl = document.getElementById("game-pawn");
     const trackWrapEl = document.querySelector(".timeline-track-wrap");
+    const diePipsEl = document.getElementById("die-pips");
+    const dieSvgEl = document.getElementById("game-die");
+    const dieNumEl = document.getElementById("die-readout-num");
+    const dieSubEl = document.getElementById("die-readout-sub");
+    const rollDieBtn = document.getElementById("roll-die-btn");
+
+    const PIP_LAYOUTS = {
+      1: [[34, 34]],
+      2: [[21, 21], [47, 47]],
+      3: [[21, 21], [34, 34], [47, 47]],
+      4: [[21, 21], [47, 21], [21, 47], [47, 47]],
+      5: [[21, 21], [47, 21], [34, 34], [21, 47], [47, 47]],
+      6: [[21, 19], [47, 19], [21, 34], [47, 34], [21, 49], [47, 49]],
+    };
+
+    function drawDieFace(value) {
+      if (!diePipsEl) return;
+      diePipsEl.innerHTML = "";
+      const coords = PIP_LAYOUTS[value] || PIP_LAYOUTS[1];
+      coords.forEach(([cx, cy]) => {
+        const pip = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        pip.setAttribute("cx", String(cx));
+        pip.setAttribute("cy", String(cy));
+        pip.setAttribute("r", "4.8");
+        diePipsEl.appendChild(pip);
+      });
+    }
+    drawDieFace(1);
+
     let activeStageIdx = 0;
 
-    function positionEquipmentToTab(tabBtn) {
-      if (!rigEl || !trackWrapEl || !tabBtn) return;
+    function positionPawnToTab(tabBtn) {
+      if (!pawnEl || !trackWrapEl || !tabBtn) return;
       const trackRect = trackWrapEl.getBoundingClientRect();
       const tabRect = tabBtn.getBoundingClientRect();
-      const rigWidth = rigEl.getBoundingClientRect().width || 54;
-      const centerX = tabRect.left - trackRect.left + tabRect.width / 2 - rigWidth / 2;
-      const maxX = Math.max(0, trackRect.width - rigWidth);
+      const pawnWidth = pawnEl.getBoundingClientRect().width || 34;
+      const centerX = tabRect.left - trackRect.left + tabRect.width / 2 - pawnWidth / 2;
+      const maxX = Math.max(0, trackRect.width - pawnWidth);
       const clampedX = Math.min(maxX, Math.max(0, centerX));
-      rigEl.style.transform = `translateX(${Math.round(clampedX)}px)`;
+      pawnEl.style.transform = `translateX(${Math.round(clampedX)}px)`;
     }
 
     function renderTimeline() {
@@ -1287,6 +1272,10 @@
         btn.setAttribute("aria-selected", String(isSelected));
         btn.className = "stage-btn" + (isSelected ? " active" : "");
 
+        const code = document.createElement("span");
+        code.className = "stage-space-code";
+        code.textContent = `Space 0${idx + 1}`;
+
         const name = document.createElement("span");
         name.className = "stage-name";
         name.textContent = step.stage;
@@ -1295,24 +1284,26 @@
         win.className = "stage-win";
         win.textContent = step.window;
 
-        btn.append(name, win);
+        btn.append(code, name, win);
         if (isSelected) activeBtnEl = btn;
 
         btn.addEventListener("click", () => {
           activeStageIdx = idx;
+          dieNumEl.textContent = `Space 0${idx + 1}`;
+          dieSubEl.textContent = step.stage;
           renderTimeline();
         });
         tabsEl.appendChild(btn);
       });
 
-      requestAnimationFrame(() => positionEquipmentToTab(activeBtnEl));
+      requestAnimationFrame(() => positionPawnToTab(activeBtnEl));
 
       const current = JOB.timeline[activeStageIdx];
       detailEl.setAttribute("aria-labelledby", `stage-tab-${activeStageIdx}`);
       detailEl.innerHTML = "";
       const meta = document.createElement("div");
       meta.className = "stage-box-meta";
-      meta.textContent = `${current.status} · ${current.window}`;
+      meta.textContent = `Space 0${activeStageIdx + 1} · ${current.status} · ${current.window}`;
 
       const desc = document.createElement("p");
       desc.className = "stage-box-desc";
@@ -1321,9 +1312,26 @@
       detailEl.append(meta, desc);
     }
 
+    if (rollDieBtn) {
+      rollDieBtn.addEventListener("click", () => {
+        const rolled = Math.floor(Math.random() * 6) + 1;
+        drawDieFace(rolled);
+        if (!prefersReducedMotion && dieSvgEl) {
+          dieSvgEl.classList.remove("rolling");
+          void dieSvgEl.offsetWidth;
+          dieSvgEl.classList.add("rolling");
+        }
+        activeStageIdx = (activeStageIdx + rolled) % JOB.timeline.length;
+        const landedStage = JOB.timeline[activeStageIdx];
+        dieNumEl.textContent = `Rolled ${rolled}`;
+        dieSubEl.textContent = `Moved to Space 0${activeStageIdx + 1}: ${landedStage.stage}`;
+        renderTimeline();
+      });
+    }
+
     window.addEventListener("resize", () => {
       const currentTab = document.getElementById(`stage-tab-${activeStageIdx}`);
-      positionEquipmentToTab(currentTab);
+      positionPawnToTab(currentTab);
     });
     renderTimeline();
 

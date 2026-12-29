@@ -162,9 +162,20 @@ INTERNSHIP_DATA = {
 
 
 def get_logo_url() -> str:
-    logo_name = os.environ.get("LOGO_FILENAME", "Picture1.png").strip() or "Picture1.png"
-    safe_name = Path(logo_name).name
-    return f"/static/{safe_name}"
+    env_name = os.environ.get("LOGO_FILENAME", "").strip()
+    if env_name:
+        return f"/static/{Path(env_name).name}"
+
+    if STATIC_DIR.is_dir():
+        for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
+            candidate = STATIC_DIR / f"Picture1{ext}"
+            if candidate.is_file():
+                return f"/static/{candidate.name}"
+        for file in sorted(STATIC_DIR.iterdir()):
+            if file.is_file() and not file.name.startswith("."):
+                return f"/static/{file.name}"
+
+    return "/static/Picture1.jpg"
 
 
 @lru_cache(maxsize=1)

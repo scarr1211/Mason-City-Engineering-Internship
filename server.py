@@ -165,31 +165,33 @@ def resolve_logo_file() -> Path | None:
     explicit_path = os.environ.get("LOGO_FILE_PATH", "").strip()
     if explicit_path:
         p = Path(explicit_path)
-        return p if p.is_file() else None
-
-    pictures_dir = Path(os.environ.get("LOGO_SOURCE_DIR", "").strip() or DEFAULT_PICTURES_DIR)
-    configured_name = os.environ.get("LOGO_FILENAME", "").strip()
-
-    if configured_name:
-        p = pictures_dir / Path(configured_name).name
         if p.is_file():
             return p
-        for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
-            alt = pictures_dir / f"{Path(configured_name).stem}{ext}"
-            if alt.is_file():
-                return alt
-        return None
 
-    for stem in ("Picture1", "picture1", "logo", "mason-city", "mason_city"):
-        for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
-            candidate = pictures_dir / f"{stem}{ext}"
+    configured_name = os.environ.get("LOGO_FILENAME", "").strip()
+    candidate_names = (
+        [configured_name]
+        if configured_name
+        else ["Picture1.jpg", "Picture1.jpeg", "picture1.jpg", "picture1.jpeg", "logo.jpg", "logo.png"]
+    )
+
+    search_dirs = [
+        BASE_DIR,
+        BASE_DIR / "static",
+        BASE_DIR / "assets",
+    ]
+    if os.environ.get("LOGO_SOURCE_DIR", "").strip():
+        search_dirs.append(Path(os.environ["LOGO_SOURCE_DIR"].strip()))
+    else:
+        search_dirs.append(DEFAULT_PICTURES_DIR)
+
+    for directory in search_dirs:
+        if not directory.is_dir():
+            continue
+        for name in candidate_names:
+            candidate = directory / Path(name).name
             if candidate.is_file():
                 return candidate
-
-    if pictures_dir.is_dir():
-        for file in sorted(pictures_dir.iterdir()):
-            if file.is_file() and file.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
-                return file
 
     return None
 
@@ -310,7 +312,7 @@ def main() -> None:
     if detected_logo:
         print(f"[logo] Found logo at: {detected_logo}")
     else:
-        print(f"[logo] Warning: No logo file found in {DEFAULT_PICTURES_DIR}")
+        print(f"[logo] Warning: No logo file found in repo or {DEFAULT_PICTURES_DIR}")
     server = ThreadingHTTPServer((host, port), InternshipHandler)
     try:
         server.serve_forever()
